@@ -2,13 +2,6 @@
   <img src="docs/images/cover.png" alt="Games: a grid of mines, a domino board and a hangman word on a dark ground" width="100%">
 </p>
 
-<h1 align="center">Games</h1>
-
-<p align="center">
-  Seven small, self-contained games: five in Java for the terminal, two in vanilla JS for the browser.<br>
-  Each one has its own tests, its own rules and its own README.
-</p>
-
 <p align="center">
   <img src="https://img.shields.io/badge/Java-21-ffd23f?style=flat-square&labelColor=14181f" alt="Java 21">
   <img src="https://img.shields.io/badge/JavaScript-Vite_·_Vitest-5fd38d?style=flat-square&labelColor=14181f" alt="JavaScript with Vite and Vitest">
