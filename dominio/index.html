@@ -103,9 +103,20 @@
         60%      { transform: translateX(-4px); }
         80%      { transform: translateX(4px); }
       }
+      /* Decorative pieces in the side gutters of wide screens */
+      .side-deco { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; display: none; }
+      @media (min-width: 1280px) { .side-deco { display: block; } }
+      .side-deco i { position: absolute; display: block; opacity: .1; }
+      .side-deco .s1 { left: -90px; top: 14%; width: 300px; height: 300px; background: #ff9f43; border-radius: 22%; transform: rotate(-14deg); }
+      .side-deco .s2 { left: -30px; bottom: 7%; width: 210px; height: 210px; background: #6ea8ff; border-radius: 9999px; opacity: .08; }
+      .side-deco .s3 { right: -80px; top: 10%; width: 310px; height: 310px; background: #5fd38d; clip-path: polygon(50% 4%, 98% 94%, 2% 94%); transform: rotate(12deg); }
+      .side-deco .s4 { right: -50px; bottom: 8%; width: 230px; height: 230px; background: #ff9f43; border-radius: 22%; transform: rotate(18deg); opacity: .07; }
+      @media (prefers-reduced-motion: no-preference) { .side-deco i { animation: deco-float 14s ease-in-out infinite alternate; } .side-deco .s2, .side-deco .s4 { animation-delay: -6s; } }
+      @keyframes deco-float { from { translate: 0 0; } to { translate: 0 -14px; } }
     </style>
   </head>
   <body class="bg-[#14181f] text-[#f1f3f6] min-h-screen flex flex-col">
+    <div class="side-deco" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div>
 
     <!-- ── SETUP SCREEN ─────────────────────────────────────────────── -->
     <main id="setup-screen" class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-14 p-4 lg:p-8 [@media(max-height:700px)]:lg:p-4" role="main" aria-labelledby="setup-title">
