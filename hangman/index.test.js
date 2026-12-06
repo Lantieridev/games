@@ -18,6 +18,7 @@ const FULL_DOM = `
     <span id="category-display"></span>
     <div id="word-display"></div>
     <div id="attempts-display"></div>
+    <span id="attempts-text"></span>
     <input id="letter-input" />
     <button id="try-button"></button>
     <button id="reset-button" style="display: none;"></button>
@@ -334,5 +335,40 @@ describe('DOM wiring (DOMContentLoaded)', () => {
         document.getElementById('reset-button').click();
         // A fresh game resets guessed letters even if the same word is redrawn.
         expect(state.guessedLetters).toEqual([]);
+    });
+});
+
+describe('tiles and attempts text', () => {
+    it('renders one tile per letter, revealing only the guessed ones', () => {
+        state.word = 'CODE';
+        state.guessedLetters = ['O'];
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        const tiles = document.querySelectorAll('#word-display .tile');
+        expect(tiles).toHaveLength(4);
+        expect(document.querySelectorAll('#word-display .tile.revealed')).toHaveLength(2);
+        expect(document.getElementById('word-display').getAttribute('aria-label')).toBe('C O blank blank');
+    });
+
+    it('marks guessed letters as hit or miss', () => {
+        state.word = 'CODE';
+        state.guessedLetters = [];
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        document.getElementById('letter-input').value = 'Z';
+        attemptLetter();
+        expect(document.querySelector('.guessed-letter.hit').textContent).toBe('C');
+        expect(document.querySelector('.guessed-letter.miss').textContent).toBe('Z');
+    });
+
+    it('writes the attempts left, in singular when only one remains', () => {
+        state.word = 'CODE';
+        state.guessedLetters = [];
+        state.remainingAttempts = 2;
+        document.getElementById('letter-input').value = 'Z';
+        attemptLetter();
+        expect(document.getElementById('attempts-text').textContent).toBe('1 attempt left');
+        initGame();
+        expect(document.getElementById('attempts-text').textContent).toBe('6 attempts left');
     });
 });

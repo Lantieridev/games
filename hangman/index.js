@@ -130,18 +130,26 @@ function updateUI() {
         ).join('');
     }
 
-    const display = state.word.split('').map(l => 
-        state.guessedLetters.includes(l) ? l : "_"
-    ).join(' ');
-    
-    wordDisplay.textContent = display;
+    wordDisplay.innerHTML = state.word.split('').map(l =>
+        state.guessedLetters.includes(l)
+            ? `<span class="tile revealed">${l}</span>`
+            : `<span class="tile"></span>`
+    ).join('');
+    wordDisplay.setAttribute("aria-label", state.word.split('').map(l =>
+        state.guessedLetters.includes(l) ? l : "blank"
+    ).join(' '));
+
+    const attemptsText = document.getElementById("attempts-text");
+    if (attemptsText) {
+        attemptsText.textContent = `${state.remainingAttempts} ${state.remainingAttempts === 1 ? "attempt" : "attempts"} left`;
+    }
 
     if (guessedLettersDisplay) {
         const section = document.getElementById("guessed-letters-section");
         if (state.guessedLetters.length > 0) {
             if (section) section.style.display = "block";
             guessedLettersDisplay.innerHTML = state.guessedLetters
-                .map(l => `<span class="guessed-letter">${l}</span>`)
+                .map(l => `<span class="guessed-letter ${state.word.includes(l) ? "hit" : "miss"}">${l}</span>`)
                 .join('');
         } else {
             if (section) section.style.display = "none";
