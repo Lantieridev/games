@@ -55,9 +55,18 @@ function badge(type, sizeCls) {
  * - full:    one card per piece (setup screen)
  * - compact: the dominance chain Roca > Bruma > Espina > Roca (in game)
  */
-export function renderPieceLegend(container, { compact = false } = {}) {
+export function renderPieceLegend(container, { compact = false, list = false } = {}) {
   if (!container) return;
   const order = Object.keys(PIECE_INFO);
+  if (list) {
+    container.innerHTML = order.map(t => {
+      const { name, epithet } = PIECE_INFO[t];
+      return `<div class="flex items-center gap-3">${badge(t, 'w-10 h-10 shrink-0')}` +
+        `<p class="text-sm leading-snug"><span class="font-bold text-white">${name}</span> <span class="text-[#9aa5b8]">${epithet.toLowerCase()}</span>` +
+        `<span class="block text-[#c4ccda]">Vence a ${PIECE_INFO[beats(t)].name}, cae ante ${PIECE_INFO[losesTo(t)].name}.</span></p></div>`;
+    }).join('');
+    return;
+  }
   if (compact) {
     const chain = [order[0], beats(order[0]), beats(beats(order[0])), order[0]];
     container.innerHTML = chain.map((t, i) =>
@@ -68,10 +77,10 @@ export function renderPieceLegend(container, { compact = false } = {}) {
   }
   container.innerHTML = order.map(t => {
     const { name, epithet, description } = PIECE_INFO[t];
-    return `<article class="rounded-xl bg-[#1f2633] p-4 flex flex-col items-center text-center gap-2">` +
-      `${badge(t, 'w-16 h-16')}` +
-      `<h3 class="text-xl font-extrabold text-white">${name}</h3>` +
+    return `<article class="rounded-xl bg-[#1f2633] p-4 flex flex-col items-center text-center gap-2 lg:flex-row lg:text-left lg:gap-4">` +
+      `${badge(t, 'w-16 h-16 shrink-0')}` +
+      `<div><h3 class="text-xl font-extrabold text-white">${name}</h3>` +
       `<p class="text-sm font-medium text-[#f1f3f6]">${epithet}</p>` +
-      `<p class="text-sm text-[#9aa5b8]">${description}</p></article>`;
+      `<p class="text-sm text-[#9aa5b8]">${description}</p></div></article>`;
   }).join('');
 }

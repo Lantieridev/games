@@ -39,7 +39,7 @@
       /* Piece shapes: Roca = square, Espina = triangle, Bruma = circle */
       .piece { position: relative; isolation: isolate; font-weight: 800; font-family: 'Rubik', sans-serif; color: #14181f; }
       .piece-rock  { --c: #ff9f43; background: var(--c); border-radius: 22%; }
-      .piece-spine { --c: #5fd38d; background: var(--c); clip-path: polygon(50% 4%, 98% 94%, 2% 94%); align-items: flex-end !important; padding-bottom: 14%; }
+      .piece-spine { --c: #5fd38d; background: var(--c); clip-path: polygon(50% 4%, 98% 94%, 2% 94%); align-items: flex-end !important; }
       .piece-mist  { --c: #6ea8ff; background: var(--c); border-radius: 9999px; }
       .piece-theirs { color: var(--c); }
       .piece-theirs::before { content: ''; position: absolute; inset: 9%; background: #1a202b; z-index: -1; }
@@ -47,7 +47,7 @@
       .piece-spine.piece-theirs::before { inset: 0; clip-path: polygon(50% 20%, 84% 82%, 16% 82%); }
       .piece-mist.piece-theirs::before  { border-radius: 9999px; }
       .piece svg { width: 62%; height: 62%; }
-      .piece-spine svg { width: 60%; height: 60%; }
+      .piece-spine svg { width: 60%; height: 60%; margin-bottom: 14%; }
 
       /* Motion: each animation answers something the player did */
       @keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -108,14 +108,14 @@
   <body class="bg-[#14181f] text-[#f1f3f6] min-h-screen flex flex-col">
 
     <!-- ── SETUP SCREEN ─────────────────────────────────────────────── -->
-    <main id="setup-screen" class="flex-1 flex flex-col items-center justify-center gap-8 p-4" role="main" aria-labelledby="setup-title">
-      <div class="bg-[#1f2633] rounded-2xl shadow-2xl p-8 w-full max-w-md space-y-6">
+    <main id="setup-screen" class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-14 p-4 lg:p-8 [@media(max-height:700px)]:lg:p-4" role="main" aria-labelledby="setup-title">
+      <div class="bg-[#1f2633] rounded-2xl shadow-2xl p-8 [@media(max-height:700px)]:p-5 w-full max-w-md space-y-6 [@media(max-height:700px)]:space-y-3">
         <header class="text-center space-y-2">
-          <h1 id="setup-title" class="text-6xl font-extrabold tracking-tight text-white">Dominio</h1>
+          <h1 id="setup-title" class="text-6xl [@media(max-height:700px)]:text-5xl font-extrabold tracking-tight text-white">Dominio</h1>
           <p class="text-[#9aa5b8] text-sm">Roca · Espina · Bruma</p>
         </header>
 
-        <form id="setup-form" class="space-y-5" novalidate>
+        <form id="setup-form" class="space-y-5 [@media(max-height:700px)]:space-y-3" novalidate>
           <div class="space-y-1">
             <label for="player-name" class="block text-sm font-medium text-[#c4ccda]">Tu nombre</label>
             <input
@@ -183,10 +183,10 @@
         </footer>
       </div>
 
-      <section class="w-full max-w-3xl space-y-3" aria-labelledby="pieces-title">
-        <h2 id="pieces-title" class="text-center text-2xl font-extrabold text-white">Tres piezas, tres temperamentos</h2>
-        <p class="text-center text-[#9aa5b8]">Ninguna se mueve distinto: todo se juega en quién vence a quién.</p>
-        <div id="piece-legend" class="grid gap-3 sm:grid-cols-3"></div>
+      <section class="w-full max-w-3xl lg:max-w-md space-y-3" aria-labelledby="pieces-title">
+        <h2 id="pieces-title" class="text-center lg:text-left text-2xl font-extrabold text-white">Tres piezas, tres temperamentos</h2>
+        <p class="text-center lg:text-left text-[#9aa5b8]">Ninguna se mueve distinto: todo se juega en quién vence a quién.</p>
+        <div id="piece-legend" class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1"></div>
       </section>
     </main>
 
@@ -216,12 +216,13 @@
       </header>
 
       <!-- Main content -->
-      <div class="flex-1 flex flex-col lg:flex-row gap-4 p-4 items-start justify-center">
+      <div class="flex-1 flex flex-col lg:flex-row gap-4 xl:gap-8 p-4 items-start justify-center">
 
         <!-- AI HUD -->
+        <div class="w-full lg:w-64 xl:w-72 space-y-4 lg:order-1 order-1">
         <aside
           id="hud-ai"
-          class="w-full lg:w-48 bg-[#1f2633] rounded-xl p-4 space-y-3 lg:order-1 order-1"
+          class="w-full bg-[#1f2633] rounded-xl p-4 space-y-3"
           aria-label="Estado de la máquina"
         >
           <h3 class="text-sm font-semibold text-[#9aa5b8] uppercase tracking-wider">Máquina</h3>
@@ -248,6 +249,17 @@
             <span class="flex items-center gap-1"><span class="glyph glyph-mist"></span><span id="ai-mist-count">2</span></span>
           </div>
         </aside>
+
+        <section class="hidden lg:block bg-[#1f2633] rounded-xl p-4 space-y-3" aria-labelledby="scoring-title">
+          <h3 id="scoring-title" class="text-sm font-semibold text-[#9aa5b8] uppercase tracking-wider">Cómo se puntúa</h3>
+          <dl class="space-y-2 text-sm">
+            <div class="flex items-baseline justify-between gap-3"><dt class="text-[#c4ccda]">Capturar una pieza</dt><dd class="font-bold text-[#5fd38d]">+10</dd></div>
+            <div class="flex items-baseline justify-between gap-3"><dt class="text-[#c4ccda]">Centro: 3 de 4 casillas, al final</dt><dd class="font-bold text-[#5fd38d]">+15</dd></div>
+            <div class="flex items-baseline justify-between gap-3"><dt class="text-[#c4ccda]">Economía: 6 piezas o más, al final</dt><dd class="font-bold text-[#5fd38d]">+5</dd></div>
+            <div class="flex items-baseline justify-between gap-3"><dt class="text-[#c4ccda]">Mutar una pieza</dt><dd class="font-bold text-[#ff8f8f]">&minus;5</dd></div>
+          </dl>
+        </section>
+        </div>
 
         <!-- Board area -->
         <section class="flex flex-col items-center gap-3 lg:order-2 order-2 w-full lg:w-auto">
@@ -276,7 +288,7 @@
           <!-- Board grid -->
           <div
             id="board"
-            class="grid grid-cols-board grid-rows-board aspect-square w-[min(88vw,72vh,560px)] bg-[#262e3d] rounded-lg overflow-hidden border-2 border-[#3a4558] shadow-2xl"
+            class="grid grid-cols-board grid-rows-board aspect-square w-[min(92vw,calc(100vh-210px),780px)] bg-[#262e3d] rounded-lg overflow-hidden border-2 border-[#3a4558] shadow-2xl"
             role="grid"
             aria-label="Tablero de Dominio 8×8"
             aria-rowcount="8"
@@ -313,9 +325,10 @@
         </section>
 
         <!-- Player HUD -->
+        <div class="w-full lg:w-64 xl:w-72 space-y-4 lg:order-3 order-3">
         <aside
           id="hud-player"
-          class="w-full lg:w-48 bg-[#1f2633] rounded-xl p-4 space-y-3 lg:order-3 order-3"
+          class="w-full bg-[#1f2633] rounded-xl p-4 space-y-3"
           aria-label="Tu estado"
         >
           <h3 class="text-sm font-semibold text-[#ffd23f] uppercase tracking-wider" id="player-hud-name">Vos</h3>
@@ -342,6 +355,12 @@
             <span class="flex items-center gap-1"><span class="glyph glyph-mist"></span><span id="player-mist-count">2</span></span>
           </div>
         </aside>
+
+        <section class="hidden lg:block bg-[#1f2633] rounded-xl p-4 space-y-3" aria-labelledby="guide-title">
+          <h3 id="guide-title" class="text-sm font-semibold text-[#9aa5b8] uppercase tracking-wider">Las piezas</h3>
+          <div id="piece-guide" class="space-y-3"></div>
+        </section>
+        </div>
       </div>
     </div>
 

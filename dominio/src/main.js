@@ -120,6 +120,7 @@ function startGame({ boardConfig, playerName, ai }) {
 async function main() {
   renderPieceLegend(document.getElementById('piece-legend'));
   renderPieceLegend(document.getElementById('piece-chain'), { compact: true });
+  renderPieceLegend(document.getElementById('piece-guide'), { list: true });
   const nameInput = document.getElementById('player-name');
   nameInput.value = loadPlayerName('Jugador');
   nameInput.addEventListener('change', () => savePlayerName(nameInput.value.trim() || 'Jugador'));

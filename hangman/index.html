@@ -34,7 +34,7 @@
         .container {
             flex: 1;
             width: 100%;
-            max-width: 920px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 2.5rem 1.5rem 1.5rem;
             display: flex;
@@ -83,7 +83,7 @@
         }
 
         .tile {
-            flex: 0 1 5.25rem;
+            flex: 0 1 6.5rem;
             min-width: 0;
             aspect-ratio: 5.25 / 6.5;
             border-radius: 0.75rem;
@@ -95,7 +95,7 @@
             justify-content: center;
             font-family: 'Rubik', sans-serif;
             font-weight: 800;
-            font-size: clamp(1.4rem, 5vw, 3.6rem);
+            font-size: clamp(1.4rem, 5vw, 4.4rem);
             color: var(--fg);
         }
 
@@ -255,6 +255,23 @@
             #word-display { gap: 0.3rem; }
             input { width: 4.5rem; height: 4.5rem; font-size: 2rem; }
             button { height: 4.5rem; font-size: 1.4rem; }
+        }
+
+        /* Short windows (laptops): shrink the stack so the page fits instead of scrolling a few pixels */
+        @media (max-height: 760px) and (min-width: 641px) {
+            .container { padding-top: 1.25rem; padding-bottom: 1rem; }
+            .game-area { padding-top: 1.25rem; gap: 1rem; }
+            .attempts-row { margin-top: 1rem; }
+            .tile { flex-basis: min(6.5rem, 12vh); }
+            input { width: 4.5rem; height: 4.5rem; font-size: 2.25rem; }
+            button { height: 4.5rem; }
+        }
+        @media (max-height: 640px) and (min-width: 641px) {
+            h1 { font-size: 2rem; }
+            .game-area { gap: 0.75rem; }
+            .tile { flex-basis: min(6.5rem, 10vh); }
+            input { width: 3.75rem; height: 3.75rem; font-size: 1.9rem; }
+            button { height: 3.75rem; font-size: 1.2rem; }
         }
 
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

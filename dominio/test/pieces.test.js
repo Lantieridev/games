@@ -45,6 +45,13 @@ describe('pieces', () => {
     expect(el.textContent.replace(/\s+/g, '')).toContain('Roca›Bruma›Espina›Roca');
   });
 
+  it('renders the side guide as one row per piece with its matchups', () => {
+    const el = document.createElement('div');
+    renderPieceLegend(el, { list: true });
+    expect(el.children).toHaveLength(3);
+    expect(el.textContent).toContain('Vence a Bruma, cae ante Espina.');
+  });
+
   it('does nothing when the container is missing', () => {
     expect(() => renderPieceLegend(null)).not.toThrow();
   });
