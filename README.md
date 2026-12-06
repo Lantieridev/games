@@ -1,6 +1,29 @@
-# 🎮 Games
+<p align="center">
+  <img src="docs/images/cover.png" alt="Games: a grid of mines, a domino board and a hangman word on a dark ground" width="100%">
+</p>
 
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+<h1 align="center">Games</h1>
+
+<p align="center">
+  Seven small, self-contained games: five in Java for the terminal, two in vanilla JS for the browser.<br>
+  Each one has its own tests, its own rules and its own README.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ffd23f?style=flat-square&labelColor=14181f" alt="Java 21">
+  <img src="https://img.shields.io/badge/JavaScript-Vite_·_Vitest-5fd38d?style=flat-square&labelColor=14181f" alt="JavaScript with Vite and Vitest">
+  <img src="https://img.shields.io/badge/Coverage-100%25_on_the_web_games-6ea8ff?style=flat-square&labelColor=14181f" alt="100% line coverage on the web games">
+  <img src="https://img.shields.io/badge/License-MIT-ff9a3c?style=flat-square&labelColor=14181f" alt="MIT license">
+</p>
+
+<p align="center">
+  <a href="#index">Index</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#structure">Structure</a> ·
+  <a href="#testing">Testing</a>
+</p>
+
+---
 
 A monorepo of small, self-contained games from the [Lantieridev](https://github.com/Lantieridev) portfolio — 5 in Java (terminal, POO-heavy) and 2 in vanilla JS (browser). Each one is independent: its own `pom.xml`/`package.json`, its own test suite, its own README with full rules and architecture notes.
 
