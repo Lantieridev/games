@@ -7,22 +7,13 @@ const PIECE_LETTER = { rock: 'R', spine: 'E', mist: 'B' };
 
 function cellBaseCls(row, col) {
   return (row + col) % 2 === 0
-    ? 'bg-slate-600 hover:bg-slate-500'
-    : 'bg-slate-700 hover:bg-slate-600';
+    ? 'bg-[#3a4558] hover:bg-[#4a566c]'
+    : 'bg-[#262e3d] hover:bg-[#3a4558]';
 }
 
 function pieceCls(type, owner) {
-  const SOLID = {
-    rock:  'bg-amber-600  text-white',
-    spine: 'bg-green-600  text-white',
-    mist:  'bg-blue-600   text-white',
-  };
-  const OUTLINE = {
-    rock:  'border-2 border-amber-400  text-amber-300',
-    spine: 'border-2 border-green-400  text-green-300',
-    mist:  'border-2 border-blue-400   text-blue-300',
-  };
-  return (owner === PLAYER_IDS.HUMAN ? SOLID : OUTLINE)[type] ?? '';
+  const side = owner === PLAYER_IDS.HUMAN ? 'piece-mine' : 'piece-theirs';
+  return `piece piece-${type} ${side}`;
 }
 
 export class DOMManager {
@@ -134,8 +125,8 @@ export class DOMManager {
   _createPieceEl(piece) {
     const el = document.createElement('div');
     el.className = [
-      'w-4/5 h-4/5 rounded-full flex items-center justify-center',
-      'font-bold text-sm select-none pointer-events-none',
+      'w-4/5 h-4/5 flex items-center justify-center',
+      'text-sm select-none pointer-events-none',
       pieceCls(piece.type, piece.owner),
     ].join(' ');
     el.dataset.pieceId = piece.id;
@@ -149,8 +140,8 @@ export class DOMManager {
 
   _refreshPieceElClasses(pieceEl, piece) {
     pieceEl.className = [
-      'w-4/5 h-4/5 rounded-full flex items-center justify-center',
-      'font-bold text-sm select-none pointer-events-none',
+      'w-4/5 h-4/5 flex items-center justify-center',
+      'text-sm select-none pointer-events-none',
       pieceCls(piece.type, piece.owner),
     ].join(' ');
     pieceEl.textContent = PIECE_LETTER[piece.type];
@@ -371,7 +362,7 @@ export class DOMManager {
     bar.setAttribute('aria-valuenow', energy);
     for (let i = 0; i < 10; i++) {
       const pip = document.createElement('span');
-      pip.className = `inline-block w-2 h-3 rounded-sm ${i < energy ? 'bg-yellow-400' : 'bg-slate-600'}`;
+      pip.className = `inline-block w-2 h-3 rounded-sm ${i < energy ? 'bg-[#ffd23f]' : 'bg-[#3a4558]'}`;
       pip.setAttribute('aria-hidden', 'true');
       bar.appendChild(pip);
     }
@@ -409,10 +400,10 @@ export class DOMManager {
     const label = document.getElementById('turn-player-label');
     if (player === PLAYER_IDS.HUMAN) {
       label.textContent = 'Tu turno';
-      label.className   = 'text-yellow-400';
+      label.className   = 'text-[#ffd23f]';
     } else {
       label.textContent = 'Máquina…';
-      label.className   = 'text-slate-400 animate-pulse';
+      label.className   = 'text-[#9aa5b8] animate-pulse';
     }
     document.getElementById('turn-counter').textContent = Math.min(turnNumber, 100);
   }
@@ -443,7 +434,7 @@ export class DOMManager {
 
     if (entries.length === 0) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td colspan="5" class="py-4 text-center text-slate-500">Sin partidas registradas aún.</td>`;
+      tr.innerHTML = `<td colspan="5" class="py-4 text-center text-[#8a95a8]">Sin partidas registradas aún.</td>`;
       tbody.appendChild(tr);
       return;
     }
@@ -452,13 +443,13 @@ export class DOMManager {
       const icon = e.winner === 'player' ? '🏆' : e.winner === 'ai' ? '🤖' : '🤝';
       const date = new Date(e.date).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit' });
       const tr = document.createElement('tr');
-      tr.className = 'hover:bg-slate-700/50 transition-colors';
+      tr.className = 'hover:bg-[#262e3d]/50 transition-colors';
       tr.innerHTML = `
-        <td class="py-2 pr-2 text-slate-500 text-right">${i + 1}</td>
+        <td class="py-2 pr-2 text-[#8a95a8] text-right">${i + 1}</td>
         <td class="py-2 font-medium">${e.playerName} <span aria-label="resultado">${icon}</span></td>
-        <td class="py-2 text-right font-bold text-yellow-400">${e.playerScore}</td>
-        <td class="py-2 text-right text-slate-400">${e.turns}</td>
-        <td class="py-2 text-right text-slate-500 hidden sm:table-cell">${date}</td>
+        <td class="py-2 text-right font-bold text-[#ffd23f]">${e.playerScore}</td>
+        <td class="py-2 text-right text-[#9aa5b8]">${e.turns}</td>
+        <td class="py-2 text-right text-[#8a95a8] hidden sm:table-cell">${date}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -480,11 +471,11 @@ export class DOMManager {
     document.getElementById('gameover-scores').innerHTML  = `
       <div class="flex justify-between">
         <span>Tu puntaje</span>
-        <span class="font-bold text-yellow-400">${scores.human}</span>
+        <span class="font-bold text-[#ffd23f]">${scores.human}</span>
       </div>
       <div class="flex justify-between">
         <span>Máquina</span>
-        <span class="font-bold text-slate-300">${scores.ai}</span>
+        <span class="font-bold text-[#c4ccda]">${scores.ai}</span>
       </div>
     `;
     document.getElementById('gameover-overlay').hidden = false;
