@@ -7,8 +7,8 @@ const TYPE_LABELS  = { rock: 'Roca', spine: 'Espina', mist: 'Bruma' };
 
 function cellBaseCls(row, col) {
   return (row + col) % 2 === 0
-    ? 'bg-[#3a4558] hover:bg-[#4a566c]'
-    : 'bg-[#262e3d] hover:bg-[#3a4558]';
+    ? 'bg-[#1f2633] hover:bg-[#262e3d]'
+    : 'bg-[#1a202b] hover:bg-[#262e3d]';
 }
 
 function pieceCls(type, owner) {

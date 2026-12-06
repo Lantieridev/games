@@ -75,16 +75,17 @@
 
         #word-display {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap; /* long words shrink the tiles instead of wrapping the last letter */
             justify-content: center;
             gap: 0.75rem;
             margin-top: 1.5rem;
-            min-height: 6.5rem;
+            min-height: 3.6rem;
         }
 
         .tile {
-            width: 5.25rem;
-            height: 6.5rem;
+            flex: 0 1 5.25rem;
+            min-width: 0;
+            aspect-ratio: 5.25 / 6.5;
             border-radius: 0.75rem;
             background: var(--raised);
             border-bottom: 0.45rem solid var(--edge);
@@ -94,7 +95,7 @@
             justify-content: center;
             font-family: 'Rubik', sans-serif;
             font-weight: 800;
-            font-size: 3.6rem;
+            font-size: clamp(1.4rem, 5vw, 3.6rem);
             color: var(--fg);
         }
 
@@ -250,8 +251,8 @@
         @media (max-width: 640px) {
             h1 { font-size: 1.8rem; }
             .game-area { padding-top: 2rem; }
-            .tile { width: 2.6rem; height: 3.6rem; font-size: 2rem; border-bottom-width: 0.3rem; border-right-width: 0.3rem; }
-            #word-display { gap: 0.4rem; min-height: 3.6rem; }
+            .tile { font-size: clamp(1.2rem, 6vw, 2rem); border-bottom-width: 0.3rem; border-right-width: 0.3rem; }
+            #word-display { gap: 0.3rem; }
             input { width: 4.5rem; height: 4.5rem; font-size: 2rem; }
             button { height: 4.5rem; font-size: 1.4rem; }
         }
