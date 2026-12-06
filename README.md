@@ -1,6 +1,22 @@
-# 🎮 Games
+<p align="center">
+  <img src="docs/images/cover.png" alt="Games: a grid of mines, a domino board and a hangman word on a dark ground" width="100%">
+</p>
 
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-ffd23f?style=flat-square&labelColor=14181f" alt="Java 21">
+  <img src="https://img.shields.io/badge/JavaScript-Vite_·_Vitest-5fd38d?style=flat-square&labelColor=14181f" alt="JavaScript with Vite and Vitest">
+  <img src="https://img.shields.io/badge/Coverage-100%25_on_the_web_games-6ea8ff?style=flat-square&labelColor=14181f" alt="100% line coverage on the web games">
+  <img src="https://img.shields.io/badge/License-MIT-ff9a3c?style=flat-square&labelColor=14181f" alt="MIT license">
+</p>
+
+<p align="center">
+  <a href="#index">Index</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#structure">Structure</a> ·
+  <a href="#testing">Testing</a>
+</p>
+
+---
 
 A monorepo of small, self-contained games from the [Lantieridev](https://github.com/Lantieridev) portfolio — 5 in Java (terminal, POO-heavy) and 2 in vanilla JS (browser). Each one is independent: its own `pom.xml`/`package.json`, its own test suite, its own README with full rules and architecture notes.
 
@@ -15,10 +31,27 @@ For the flagship, larger project (Human vs. AI, full frontend/backend), see [pok
 | [battleship](battleship/) | Java 21, terminal | 32 | 38% line / 33% branch | `mvn compile exec:java` |
 | [minesweeper](minesweeper/) | Java 21, terminal | — | **100% line / 99% branch** | `mvn compile exec:java` |
 | [dominio-elemental](dominio-elemental/) | Java 21, terminal | 78 | 96% line / 87% branch | `mvn compile exec:java` |
-| [dominio](dominio/) | JS, Vite, Tailwind, browser | 141 | **100% line / 99% branch** | `npm install && npm run dev` |
-| [hangman](hangman/) | JS, Vitest, browser | 28 | **100% line / branch** | `npm install && npm test`, then open `index.html` |
+| [dominio](dominio/) | JS, Vite, Tailwind, browser | 151 | **100% line / 99% branch** | `npm install && npm run dev` |
+| [hangman](hangman/) | JS, Vitest, browser | 35 | **100% line / branch** | `npm install && npm test`, then open `index.html` |
 
 Folder names match the actual game, plainly — no `-pro`/`-premium`/`-engine` marketing suffixes. `dominio` (an 8×8 cyclic-dominance strategy game) and `dominio-elemental` (a 36-card combination game) are unrelated games that happen to share a root name in Spanish — both are named after their real academic assignment titles.
+
+## Screenshots
+
+The two browser games share one look: flat color on a dark ground, a single bright accent, and motion that follows what you do.
+
+**Dominio** — each piece has its own emblem and temperament (Roca beats Bruma, Espina beats Roca, Bruma beats Espina), and the side panels keep the scoring rules and the piece guide in view.
+
+<p align="center">
+  <img src="docs/images/dominio-setup.jpg" alt="Dominio start screen: setup card next to the three pieces" width="49%">
+  <img src="docs/images/dominio-game.jpg" alt="Dominio match: board with scoring rules and piece guide" width="49%">
+</p>
+
+**Hangman** — letter tiles drop in on a hit, the attempts row shakes on a miss.
+
+<p align="center">
+  <img src="docs/images/hangman.jpg" alt="Hangman mid-game: tiles, attempts, used letters" width="70%">
+</p>
 
 ## Structure
 

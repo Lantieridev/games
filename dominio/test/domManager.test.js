@@ -408,7 +408,8 @@ describe('mutation animation refreshes the piece element', () => {
 
     const pieceEl = cell(0, 0).querySelector('[data-piece-id]');
     expect(pieceEl.dataset.type).toBe('spine');
-    expect(pieceEl.textContent).toBe('E');
+    expect(pieceEl.querySelector('svg')).not.toBeNull();
+    expect(pieceEl.title).toContain('Espina');
   });
 });
 
@@ -460,5 +461,20 @@ describe('destroy', () => {
     expect(cell(0, 0).classList.contains('cell-selected')).toBe(false);
 
     expect(() => gs._emit('energy-changed', { owner: 'human', newEnergy: 9 })).not.toThrow();
+  });
+});
+
+describe('score bump', () => {
+  it('plays the bump animation only when a score changes', () => {
+    const gs = new GameState(CLASSIC);
+    const dm = new DOMManager(gs);
+    dm.init();
+    const el = document.getElementById('player-score');
+    dm._setScore(el, 10);
+    expect(el.textContent).toBe('10');
+    expect(el.classList.contains('score-bump')).toBe(true);
+    el.classList.remove('score-bump');
+    dm._setScore(el, 10);
+    expect(el.classList.contains('score-bump')).toBe(false);
   });
 });

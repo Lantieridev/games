@@ -6,292 +6,292 @@
     <title>Hanged Man | Lantieridev Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Rubik:wght@500;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #020617;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --accent-color: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.3);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --error-color: #f43f5e;
-            --success-color: #10b981;
+            --bg: #14181f;
+            --surface: #1f2633;
+            --raised: #3a4558;
+            --edge: #262e3d;
+            --fg: #f1f3f6;
+            --muted: #9aa5b8;
+            --accent: #ffd23f;
+            --good: #5fd38d;
+            --bad: #ff8f8f;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg-color);
-            background-image: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
-            color: var(--text-primary);
+            background: var(--bg);
+            color: var(--fg);
             min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            overflow: hidden;
+            flex-direction: column;
         }
 
         .container {
+            flex: 1;
             width: 100%;
-            max-width: 520px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 2.5rem;
-            padding: 3rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            position: relative;
-            z-index: 1;
-        }
-
-        .container::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, transparent, var(--border-color), transparent);
-            border-radius: 2.5rem;
-            z-index: -1;
-            pointer-events: none;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
         }
 
         header {
-            text-align: center;
-            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
         }
 
-        .subtitle {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4em;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-            display: block;
-        }
+        .subtitle { display: none; }
 
         h1 {
-            font-size: 1.875rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            letter-spacing: -0.01em;
         }
 
+        #stats { color: var(--muted); font-size: 1.25rem; }
+        #win-count { color: var(--accent); font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 1.6rem; }
+
         .game-area {
+            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2.5rem;
-            width: 100%;
+            gap: 2rem;
+            padding-top: 4rem;
         }
+
+        .stage { text-align: center; width: 100%; }
+
+        #category-display { font-size: 1.35rem; color: var(--fg); }
+        .category-label { font-size: 1.35rem; color: var(--muted); }
 
         #word-display {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2.2rem;
-            letter-spacing: 0.15em;
-            color: var(--accent-color);
-            text-shadow: 0 0 20px var(--accent-glow);
-            min-height: 4rem;
-            display: block;
-            text-align: center;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            width: 100%;
+            display: flex;
+            flex-wrap: nowrap; /* long words shrink the tiles instead of wrapping the last letter */
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            min-height: 3.6rem;
         }
 
-        .attempts-display {
+        .tile {
+            flex: 0 1 6.5rem;
+            min-width: 0;
+            aspect-ratio: 5.25 / 6.5;
+            border-radius: 0.75rem;
+            background: var(--raised);
+            border-bottom: 0.45rem solid var(--edge);
+            border-right: 0.45rem solid var(--edge);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.4rem, 5vw, 4.4rem);
+            color: var(--fg);
+        }
+
+        .tile.revealed { background: var(--surface); border: 0; }
+
+        .attempts-row {
+            margin-top: 2rem;
             display: flex;
             justify-content: center;
-            gap: 0.5rem;
-            margin-top: 0.75rem;
+            align-items: center;
+            gap: 1rem;
         }
+
+        .attempts-display { display: flex; gap: 0.5rem; }
 
         .attempts-pip {
-            width: 0.6rem;
-            height: 0.6rem;
-            border-radius: 50%;
-            background: var(--accent-color);
-            box-shadow: 0 0 8px var(--accent-glow);
-            transition: all 0.3s ease;
+            width: 1.9rem;
+            height: 1.9rem;
+            border-radius: 0.5rem;
+            background: var(--accent);
         }
 
-        .attempts-pip.used {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            box-shadow: none;
+        .attempts-pip.used { background: transparent; border: 3px solid var(--raised); }
+
+        #attempts-text { color: var(--muted); font-size: 1.25rem; }
+
+        .controls {
+            width: 100%;
+            max-width: 26rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
         }
+
+        .input-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+        label {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .input-wrapper { display: flex; gap: 0.9rem; }
+
+        input {
+            width: 5.75rem;
+            height: 5.75rem;
+            background: var(--surface);
+            border: 3px solid var(--accent);
+            border-radius: 0.9rem;
+            text-align: center;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 800;
+            font-size: 2.75rem;
+            color: var(--fg);
+            outline: none;
+            text-transform: uppercase;
+        }
+
+        input:focus-visible { box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.35); }
+
+        button {
+            flex: 1;
+            height: 5.75rem;
+            background: var(--accent);
+            color: #14181f;
+            border: 0;
+            border-radius: 0.9rem;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            cursor: pointer;
+        }
+
+        button:hover { background: #ffdc6b; }
+        button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+        button:disabled { background: var(--raised); color: var(--muted); cursor: not-allowed; }
+
+        #reset-button {
+            height: 4rem;
+            background: transparent !important;
+            color: var(--fg);
+            border: 2px solid var(--raised) !important;
+            font-weight: 500;
+            font-size: 1.25rem;
+        }
+
+        .status-box {
+            background: var(--surface);
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            text-align: center;
+        }
+
+        #message { font-size: 1.25rem; color: var(--fg); }
+        .win { color: var(--good) !important; font-weight: 500; }
+        .loss { color: var(--bad) !important; font-weight: 500; }
+
+        #guessed-letters-section { text-align: center; }
+        #guessed-letters-section label { font-size: 0; }
 
         .guessed-letters-container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.75rem;
-            min-height: 1.5rem;
-            margin-top: 0.5rem;
-            width: 100%;
+            gap: 0.5rem;
         }
 
         .guessed-letter {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-secondary);
+            font-family: 'Rubik', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
             text-transform: uppercase;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 0.25rem 0.5rem;
+            background: var(--surface);
+            padding: 0.35rem 0.9rem;
             border-radius: 0.5rem;
-            border: 1px solid var(--border-color);
         }
 
-        .controls {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: var(--text-secondary);
-            letter-spacing: 0.15em;
-        }
-
-        .input-wrapper {
-            display: flex;
-            gap: 0.75rem;
-            width: 100%;
-        }
-
-        input {
-            width: 4.5rem;
-            height: 4.5rem;
-            background: rgba(0, 0, 0, 0.3);
-            border: 2px solid var(--border-color);
-            border-radius: 1.25rem;
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            outline: none;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        input:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 4px var(--accent-glow);
-            transform: scale(1.05);
-        }
-
-        button {
-            flex: 1;
-            background: var(--accent-color);
-            color: white;
-            border: none;
-            border-radius: 1.25rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-
-        button:hover {
-            background: #2563eb;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        button:disabled {
-            background: var(--border-color);
-            color: var(--text-secondary);
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .status-box {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--border-color);
-            border-radius: 1.25rem;
-            padding: 1.5rem;
-            text-align: center;
-            min-height: 5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        #message {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-        }
-
-        .win { color: var(--success-color) !important; font-weight: 700; }
-        .loss { color: var(--error-color) !important; font-weight: 700; }
+        .guessed-letter.hit { color: var(--good); }
+        .guessed-letter.miss { color: var(--bad); }
 
         footer {
-            margin-top: 3rem;
             text-align: center;
-            font-size: 0.6rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            opacity: 0.5;
+            color: var(--muted);
+            font-size: 1rem;
+            padding: 1.5rem 0 0;
         }
 
-        /* Responsive */
-        @media (max-width: 480px) {
-            .container {
-                padding: 2rem;
-                border-radius: 1.5rem;
-            }
-            #word-display {
-                font-size: 2rem;
-            }
+
+        /* Motion: every animation answers something the player did */
+        @keyframes tileIn { 0% { transform: translateY(-14px) scale(.7); opacity: 0; } 60% { transform: translateY(2px) scale(1.06); opacity: 1; } 100% { transform: none; } }
+        @keyframes pipSpent { 0% { transform: scale(1); } 40% { transform: scale(1.5) rotate(-8deg); background: var(--bad); } 100% { transform: scale(1); } }
+        @keyframes msgIn { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes wave { 0%, 100% { transform: none; } 40% { transform: translateY(-14px); } }
+        @keyframes hang { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+        .tile.fresh { animation: tileIn 380ms cubic-bezier(.2, .8, .3, 1) both; }
+        .attempts-pip { transition: background-color 200ms, border-color 200ms; }
+        .attempts-pip.just-used { animation: pipSpent 420ms ease-out; }
+        #message.msg-in { animation: msgIn 220ms ease-out; }
+        #word-display.won .tile { animation: wave 700ms ease-in-out both; }
+        #word-display.won .tile:nth-child(2) { animation-delay: 70ms; } #word-display.won .tile:nth-child(3) { animation-delay: 140ms; }
+        #word-display.won .tile:nth-child(4) { animation-delay: 210ms; } #word-display.won .tile:nth-child(5) { animation-delay: 280ms; }
+        #word-display.won .tile:nth-child(6) { animation-delay: 350ms; } #word-display.won .tile:nth-child(7) { animation-delay: 420ms; }
+        #word-display.won .tile:nth-child(8) { animation-delay: 490ms; }
+        #word-display.lost { animation: hang 420ms ease-in-out; }
+        #word-display.lost .tile:not(.revealed) { background: #4a2b33; border-bottom-color: #3a2028; border-right-color: #3a2028; transition: background-color 400ms; }
+        .tile, .guessed-letter { transition: background-color 200ms, transform 200ms; }
+        input { transition: box-shadow 180ms, border-color 180ms; }
+        button { transition: background-color 150ms, transform 120ms; }
+        button:not(:disabled):hover { transform: translateY(-2px); }
+        button:not(:disabled):active { transform: translateY(1px) scale(.98); }
+        .container { animation: msgIn 420ms ease-out; }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 1.8rem; }
+            .game-area { padding-top: 2rem; }
+            .tile { font-size: clamp(1.2rem, 6vw, 2rem); border-bottom-width: 0.3rem; border-right-width: 0.3rem; }
+            #word-display { gap: 0.3rem; }
+            input { width: 4.5rem; height: 4.5rem; font-size: 2rem; }
+            button { height: 4.5rem; font-size: 1.4rem; }
         }
+
+        /* Short windows (laptops): shrink the stack so the page fits instead of scrolling a few pixels */
+        @media (max-height: 760px) and (min-width: 641px) {
+            .container { padding-top: 1.25rem; padding-bottom: 1rem; }
+            .game-area { padding-top: 1.25rem; gap: 1rem; }
+            .attempts-row { margin-top: 1rem; }
+            .tile { flex-basis: min(6.5rem, 12vh); }
+            input { width: 4.5rem; height: 4.5rem; font-size: 2.25rem; }
+            button { height: 4.5rem; }
+        }
+        @media (max-height: 640px) and (min-width: 641px) {
+            h1 { font-size: 2rem; }
+            .game-area { gap: 0.75rem; }
+            .tile { flex-basis: min(6.5rem, 10vh); }
+            input { width: 3.75rem; height: 3.75rem; font-size: 1.9rem; }
+            button { height: 3.75rem; font-size: 1.2rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <span class="subtitle">Word Challenge</span>
             <h1>Hanged Man</h1>
-            <div id="stats" style="margin-top: 1rem; font-size: 0.7rem; color: var(--text-secondary);">
-                Wins: <span id="win-count">0</span>
-            </div>
+            <div id="stats">Wins <span id="win-count">0</span></div>
         </header>
 
         <main class="game-area">
-            <div style="text-align: center; width: 100%;">
-                <span id="category-display" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent-color); opacity: 0.8;">Technology</span>
-                <div id="word-display">_ _ _ _</div>
-                <div id="attempts-display" class="attempts-display" role="meter" aria-label="Attempts remaining" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6"></div>
+            <div class="stage">
+                <p><span class="category-label">Category: </span><span id="category-display">Technology</span></p>
+                <div id="word-display" role="img" aria-label="Word to guess"></div>
+                <div class="attempts-row">
+                    <div id="attempts-display" class="attempts-display" role="meter" aria-label="Attempts remaining" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6"></div>
+                    <span id="attempts-text">6 attempts left</span>
+                </div>
             </div>
 
             <div class="controls">
@@ -304,21 +304,19 @@
                 </div>
 
                 <div class="status-box">
-                    <p id="message">Welcome. Guess the word to survive.</p>
+                    <p id="message" aria-live="polite">Welcome. Guess the word to survive.</p>
                 </div>
-                
-                <button id="reset-button" style="display: none; background: transparent; border: 1px solid var(--border-color); margin-top: -0.5rem;">New Game</button>
-                
-                <div id="guessed-letters-section" style="margin-top: 1rem; text-align: center; display: none;">
-                    <label style="font-size: 0.55rem; opacity: 0.5;">GUESSED LETTERS</label>
+
+                <button id="reset-button" style="display: none;">New Game</button>
+
+                <div id="guessed-letters-section" style="display: none;">
+                    <label>Guessed letters</label>
                     <div id="guessed-letters" class="guessed-letters-container"></div>
                 </div>
             </div>
         </main>
 
-        <footer>
-            Lantieridev Portfolio • 2026
-        </footer>
+        <footer>Lantieridev portfolio · 2026</footer>
     </div>
 
     <script src="index.js"></script>

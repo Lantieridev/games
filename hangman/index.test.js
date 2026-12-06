@@ -18,6 +18,7 @@ const FULL_DOM = `
     <span id="category-display"></span>
     <div id="word-display"></div>
     <div id="attempts-display"></div>
+    <span id="attempts-text"></span>
     <input id="letter-input" />
     <button id="try-button"></button>
     <button id="reset-button" style="display: none;"></button>
@@ -334,5 +335,84 @@ describe('DOM wiring (DOMContentLoaded)', () => {
         document.getElementById('reset-button').click();
         // A fresh game resets guessed letters even if the same word is redrawn.
         expect(state.guessedLetters).toEqual([]);
+    });
+});
+
+describe('tiles and attempts text', () => {
+    it('renders one tile per letter, revealing only the guessed ones', () => {
+        state.word = 'CODE';
+        state.guessedLetters = ['O'];
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        const tiles = document.querySelectorAll('#word-display .tile');
+        expect(tiles).toHaveLength(4);
+        expect(document.querySelectorAll('#word-display .tile.revealed')).toHaveLength(2);
+        expect(document.getElementById('word-display').getAttribute('aria-label')).toBe('C O blank blank');
+    });
+
+    it('marks guessed letters as hit or miss', () => {
+        state.word = 'CODE';
+        state.guessedLetters = [];
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        document.getElementById('letter-input').value = 'Z';
+        attemptLetter();
+        expect(document.querySelector('.guessed-letter.hit').textContent).toBe('C');
+        expect(document.querySelector('.guessed-letter.miss').textContent).toBe('Z');
+    });
+
+    it('writes the attempts left, in singular when only one remains', () => {
+        state.word = 'CODE';
+        state.guessedLetters = [];
+        state.remainingAttempts = 2;
+        document.getElementById('letter-input').value = 'Z';
+        attemptLetter();
+        expect(document.getElementById('attempts-text').textContent).toBe('1 attempt left');
+        initGame();
+        expect(document.getElementById('attempts-text').textContent).toBe('6 attempts left');
+    });
+});
+
+describe('animation hooks', () => {
+    it('marks only the last guessed letter as fresh', () => {
+        state.word = 'CODE';
+        state.guessedLetters = ['O'];
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        const fresh = document.querySelectorAll('#word-display .tile.fresh');
+        expect(fresh).toHaveLength(1);
+        expect(fresh[0].textContent).toBe('C');
+    });
+
+    it('marks the attempt square that was just spent after a wrong guess only', () => {
+        state.word = 'CODE';
+        state.guessedLetters = [];
+        document.getElementById('letter-input').value = 'Z';
+        attemptLetter();
+        expect(document.querySelectorAll('#attempts-display .just-used')).toHaveLength(1);
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        expect(document.querySelectorAll('#attempts-display .just-used')).toHaveLength(0);
+    });
+
+    it('restarts the message animation each time a message is shown', () => {
+        document.getElementById('letter-input').value = '1';
+        attemptLetter();
+        expect(document.getElementById('message').classList.contains('msg-in')).toBe(true);
+    });
+
+    it('flags the word as won or lost and clears the flag on a new game', () => {
+        const last = setUpOneLetterFromVictory();
+        document.getElementById('letter-input').value = last;
+        attemptLetter();
+        expect(document.getElementById('word-display').classList.contains('won')).toBe(true);
+        initGame();
+        expect(document.getElementById('word-display').classList.contains('won')).toBe(false);
+
+        state.remainingAttempts = 1;
+        document.getElementById('letter-input').value = 'Z';
+        state.word = 'CODE';
+        attemptLetter();
+        expect(document.getElementById('word-display').classList.contains('lost')).toBe(true);
     });
 });
