@@ -372,3 +372,47 @@ describe('tiles and attempts text', () => {
         expect(document.getElementById('attempts-text').textContent).toBe('6 attempts left');
     });
 });
+
+describe('animation hooks', () => {
+    it('marks only the last guessed letter as fresh', () => {
+        state.word = 'CODE';
+        state.guessedLetters = ['O'];
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        const fresh = document.querySelectorAll('#word-display .tile.fresh');
+        expect(fresh).toHaveLength(1);
+        expect(fresh[0].textContent).toBe('C');
+    });
+
+    it('marks the attempt square that was just spent after a wrong guess only', () => {
+        state.word = 'CODE';
+        state.guessedLetters = [];
+        document.getElementById('letter-input').value = 'Z';
+        attemptLetter();
+        expect(document.querySelectorAll('#attempts-display .just-used')).toHaveLength(1);
+        document.getElementById('letter-input').value = 'C';
+        attemptLetter();
+        expect(document.querySelectorAll('#attempts-display .just-used')).toHaveLength(0);
+    });
+
+    it('restarts the message animation each time a message is shown', () => {
+        document.getElementById('letter-input').value = '1';
+        attemptLetter();
+        expect(document.getElementById('message').classList.contains('msg-in')).toBe(true);
+    });
+
+    it('flags the word as won or lost and clears the flag on a new game', () => {
+        const last = setUpOneLetterFromVictory();
+        document.getElementById('letter-input').value = last;
+        attemptLetter();
+        expect(document.getElementById('word-display').classList.contains('won')).toBe(true);
+        initGame();
+        expect(document.getElementById('word-display').classList.contains('won')).toBe(false);
+
+        state.remainingAttempts = 1;
+        document.getElementById('letter-input').value = 'Z';
+        state.word = 'CODE';
+        attemptLetter();
+        expect(document.getElementById('word-display').classList.contains('lost')).toBe(true);
+    });
+});

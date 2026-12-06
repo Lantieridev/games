@@ -1,9 +1,9 @@
 import { PLAYER_IDS, ACTION_TYPES } from './types.js';
 import { animateMove, animateAttack, animateMutate } from './animations.js';
 import { loadRanking } from './storageManager.js';
+import { glyphSvg, pieceTitle } from './pieces.js';
 
 const TYPE_LABELS  = { rock: 'Roca', spine: 'Espina', mist: 'Bruma' };
-const PIECE_LETTER = { rock: 'R', spine: 'E', mist: 'B' };
 
 function cellBaseCls(row, col) {
   return (row + col) % 2 === 0
@@ -134,7 +134,8 @@ export class DOMManager {
     el.dataset.type    = piece.type;
     el.setAttribute('role',       'img');
     el.setAttribute('aria-label', this._pieceAriaLabel(piece));
-    el.textContent = PIECE_LETTER[piece.type];
+    el.innerHTML = glyphSvg(piece.type);
+    el.title = pieceTitle(piece.type);
     return el;
   }
 
@@ -144,7 +145,8 @@ export class DOMManager {
       'text-sm select-none pointer-events-none',
       pieceCls(piece.type, piece.owner),
     ].join(' ');
-    pieceEl.textContent = PIECE_LETTER[piece.type];
+    pieceEl.innerHTML = glyphSvg(piece.type);
+    pieceEl.title = pieceTitle(piece.type);
     pieceEl.dataset.type = piece.type;
     pieceEl.setAttribute('aria-label', this._pieceAriaLabel(piece));
   }
@@ -362,7 +364,7 @@ export class DOMManager {
     bar.setAttribute('aria-valuenow', energy);
     for (let i = 0; i < 10; i++) {
       const pip = document.createElement('span');
-      pip.className = `inline-block w-2 h-3 rounded-sm ${i < energy ? 'bg-[#ffd23f]' : 'bg-[#3a4558]'}`;
+      pip.className = `inline-block w-2 h-3 rounded-sm transition-colors duration-200 ${i < energy ? 'bg-[#ffd23f]' : 'bg-[#3a4558]'}`;
       pip.setAttribute('aria-hidden', 'true');
       bar.appendChild(pip);
     }
@@ -371,8 +373,18 @@ export class DOMManager {
   _updateScores(scores) {
     const ps = document.getElementById('player-score');
     const as = document.getElementById('ai-score');
-    if (ps) ps.textContent = scores.human;
-    if (as) as.textContent = scores.ai;
+    if (ps) this._setScore(ps, scores.human);
+    if (as) this._setScore(as, scores.ai);
+  }
+
+  /** Writes a score and, when it changed, plays a small bump. */
+  _setScore(el, value) {
+    const changed = el.textContent !== String(value);
+    el.textContent = value;
+    if (!changed) return;
+    el.classList.remove('score-bump');
+    void el.offsetWidth; // restart the animation
+    el.classList.add('score-bump');
   }
 
   _refreshPieceCounts() {

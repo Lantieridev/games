@@ -36,6 +36,8 @@ function initGame() {
     state.isGameOver = false;
     
     if (typeof document !== 'undefined') {
+        const wordEl = document.getElementById("word-display");
+        if (wordEl) wordEl.classList.remove("won", "lost");
         updateUI();
         
         const resetButton = document.getElementById("reset-button");
@@ -123,16 +125,17 @@ function updateUI() {
     if (categoryDisplay) categoryDisplay.textContent = state.category;
     if (winCount) winCount.textContent = state.wins;
 
+    const lastGuess = state.guessedLetters[state.guessedLetters.length - 1];
     if (attemptsDisplay) {
         attemptsDisplay.setAttribute("aria-valuenow", state.remainingAttempts);
         attemptsDisplay.innerHTML = Array.from({ length: MAX_ATTEMPTS }, (_, i) =>
-            `<span class="attempts-pip${i >= state.remainingAttempts ? " used" : ""}"></span>`
+            `<span class="attempts-pip${i >= state.remainingAttempts ? " used" : ""}${i === state.remainingAttempts && lastGuess && !state.word.includes(lastGuess) ? " just-used" : ""}"></span>`
         ).join('');
     }
 
     wordDisplay.innerHTML = state.word.split('').map(l =>
         state.guessedLetters.includes(l)
-            ? `<span class="tile revealed">${l}</span>`
+            ? `<span class="tile revealed${l === lastGuess ? ' fresh' : ''}">${l}</span>`
             : `<span class="tile"></span>`
     ).join('');
     wordDisplay.setAttribute("aria-label", state.word.split('').map(l =>
@@ -163,7 +166,12 @@ function updateUI() {
  */
 function showMessage(text) {
     const msg = document.getElementById("message");
-    if (msg) msg.textContent = text;
+    if (msg) {
+        msg.textContent = text;
+        msg.classList.remove("msg-in");
+        void msg.offsetWidth; // restart the animation
+        msg.classList.add("msg-in");
+    }
 }
 
 /**
@@ -178,6 +186,9 @@ function endGame(won) {
     if (input) input.disabled = true;
     if (btn) btn.disabled = true;
     if (resetButton) resetButton.style.display = "block";
+
+    const wordEl = document.getElementById("word-display");
+    if (wordEl) wordEl.classList.add(won ? "won" : "lost");
 
     if (won) {
         state.wins++;
