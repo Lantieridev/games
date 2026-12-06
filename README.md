@@ -15,10 +15,27 @@ For the flagship, larger project (Human vs. AI, full frontend/backend), see [pok
 | [battleship](battleship/) | Java 21, terminal | 32 | 38% line / 33% branch | `mvn compile exec:java` |
 | [minesweeper](minesweeper/) | Java 21, terminal | — | **100% line / 99% branch** | `mvn compile exec:java` |
 | [dominio-elemental](dominio-elemental/) | Java 21, terminal | 78 | 96% line / 87% branch | `mvn compile exec:java` |
-| [dominio](dominio/) | JS, Vite, Tailwind, browser | 141 | **100% line / 99% branch** | `npm install && npm run dev` |
-| [hangman](hangman/) | JS, Vitest, browser | 28 | **100% line / branch** | `npm install && npm test`, then open `index.html` |
+| [dominio](dominio/) | JS, Vite, Tailwind, browser | 151 | **100% line / 99% branch** | `npm install && npm run dev` |
+| [hangman](hangman/) | JS, Vitest, browser | 35 | **100% line / branch** | `npm install && npm test`, then open `index.html` |
 
 Folder names match the actual game, plainly — no `-pro`/`-premium`/`-engine` marketing suffixes. `dominio` (an 8×8 cyclic-dominance strategy game) and `dominio-elemental` (a 36-card combination game) are unrelated games that happen to share a root name in Spanish — both are named after their real academic assignment titles.
+
+## Screenshots
+
+The two browser games share one look: flat color on a dark ground, a single bright accent, and motion that follows what you do.
+
+**Dominio** — each piece has its own emblem and temperament (Roca beats Bruma, Espina beats Roca, Bruma beats Espina), and the side panels keep the scoring rules and the piece guide in view.
+
+<p align="center">
+  <img src="docs/images/dominio-setup.jpg" alt="Dominio start screen: setup card next to the three pieces" width="49%">
+  <img src="docs/images/dominio-game.jpg" alt="Dominio match: board with scoring rules and piece guide" width="49%">
+</p>
+
+**Hangman** — letter tiles drop in on a hit, the attempts row shakes on a miss.
+
+<p align="center">
+  <img src="docs/images/hangman.jpg" alt="Hangman mid-game: tiles, attempts, used letters" width="70%">
+</p>
 
 ## Structure
 
