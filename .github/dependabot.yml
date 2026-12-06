@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/poker"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/escoba-15"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/battleship"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/minesweeper"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/dominio-elemental"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: npm
+    directory: "/dominio"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: npm
+    directory: "/hangman"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
