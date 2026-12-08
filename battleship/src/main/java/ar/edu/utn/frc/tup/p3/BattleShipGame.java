@@ -98,6 +98,14 @@ public class BattleShipGame {
     // TODO: getters & setters...
 
     // TODO: constructors if necessary...
+    public void setPlayerShips(List<Ship> playerShips) {
+        this.playerShips = playerShips;
+    }
+
+    public void setAppShips(List<Ship> appShips) {
+        this.appShips = appShips;
+    }
+
     public BattleShipGame(Player player, Player appPlayer) {
         this.player = player;
         this.appPlayer = appPlayer;
@@ -261,8 +269,8 @@ public class BattleShipGame {
         long appAfloat = appShips.stream().filter(s -> s.getShipStatus() == ShipStatus.AFLOAT).count();
         
         System.out.println(WHITE_BOLD + "\nESTADO DE LA BATALLA:" + RESET);
-        System.out.println(GREEN + " Tus barcos: " + playerAfloat + " a flote / " + (FLEET_SIZE - playerAfloat) + " hundidos" + RESET);
-        System.out.println(RED + " Enemigo:    " + appAfloat + " a flote / " + (FLEET_SIZE - appAfloat) + " hundidos" + RESET);
+        System.out.println(GREEN + " Tus barcos: " + playerAfloat + " a flote / " + (FLEET_SIZE - playerAfloat) + " hundidos | Puntaje: " + safeScore(player) + RESET);
+        System.out.println(RED + " Enemigo:    " + appAfloat + " a flote / " + (FLEET_SIZE - appAfloat) + " hundidos | Puntaje: " + safeScore(appPlayer) + RESET);
         System.out.println("------------------------------------------");
     }
 
@@ -287,7 +295,16 @@ public class BattleShipGame {
      * @see System#out
      */
     public void goodbyeMessage() {
-        // TODO: Imprimir por pantalla un mensaje de despedida
+        System.out.println(WHITE_BOLD + "\n==========================================" + RESET);
+        System.out.println(WHITE_BOLD + "           FIN DE LA PARTIDA" + RESET);
+        if (winner != null) {
+            System.out.println(YELLOW + " Ganador: " + winner.getPlayerName() + RESET);
+        }
+        System.out.println(GREEN + " " + player.getPlayerName() + " - Puntaje acumulado: " + safeScore(player)
+                + " | Partidas ganadas: " + safeGamesWon(player) + RESET);
+        System.out.println(RED + " " + appPlayer.getPlayerName() + " - Puntaje acumulado: " + safeScore(appPlayer)
+                + " | Partidas ganadas: " + safeGamesWon(appPlayer) + RESET);
+        System.out.println(WHITE_BOLD + "==========================================" + RESET);
     }
 
     /**
@@ -302,10 +319,27 @@ public class BattleShipGame {
      *
      */
     public void calculateScores() {
-        // TODO: Se debe completar este metodo
-        // TODO: Calcular los puntos obtenidos por cada jugador en este juego
-        // TODO: Sumar los puntos al score de cada jugardor
-        // TODO: Sumar la partida ganada al jugador que ganó
+        int playerMatchPoints = (int) appShips.stream()
+                .filter(s -> s.getShipStatus() == ShipStatus.SUNKEN)
+                .count();
+        int appMatchPoints = (int) playerShips.stream()
+                .filter(s -> s.getShipStatus() == ShipStatus.SUNKEN)
+                .count();
+
+        player.setScore(safeScore(player) + playerMatchPoints);
+        appPlayer.setScore(safeScore(appPlayer) + appMatchPoints);
+
+        if (winner != null) {
+            winner.setGamesWon(safeGamesWon(winner) + 1);
+        }
+    }
+
+    private int safeScore(Player p) {
+        return p != null && p.getScore() != null ? p.getScore() : 0;
+    }
+
+    private int safeGamesWon(Player p) {
+        return p != null && p.getGamesWon() != null ? p.getGamesWon() : 0;
     }
 
     /**
