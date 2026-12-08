@@ -14,3 +14,14 @@ if (typeof HTMLDialogElement !== 'undefined') {
     };
   }
 }
+
+// Node 25+ ships an experimental global `localStorage` that is undefined unless
+// --localstorage-file is set, and it shadows jsdom's implementation. Point the
+// global back at jsdom's own storage so tests get a real Storage on every Node version.
+const jsdomStorage = globalThis.jsdom?.window?.localStorage;
+if (jsdomStorage && globalThis.localStorage !== jsdomStorage) {
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: jsdomStorage,
+  });
+}
