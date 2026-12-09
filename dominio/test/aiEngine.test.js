@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { RandomAI, GreedyAI } from '../src/aiEngine.js';
-import { PLAYER_IDS } from '../src/types.js';
+import { RandomAI, GreedyAI, MinimaxAI } from '../src/aiEngine.js';
+import { PLAYER_IDS, PIECE_TYPES, ACTION_TYPES } from '../src/types.js';
 
 function emptyBoard() {
   return Array.from({ length: 8 }, () => Array(8).fill(null));
@@ -79,5 +79,50 @@ describe('GreedyAI', () => {
     const actionHigh = GreedyAI.selectMove(stateLow, fixedRng(0.999));
     expect(actionLow).not.toBeNull();
     expect(actionHigh).not.toBeNull();
+  });
+});
+
+describe('MinimaxAI', () => {
+  it('declines an immediate attack that walks into a counter-attack', () => {
+    const board = Array.from({ length: 8 }, () => Array(8).fill(null));
+    board[2][2] = { owner: PLAYER_IDS.AI, type: PIECE_TYPES.ROCK };
+    board[2][3] = { owner: PLAYER_IDS.HUMAN, type: PIECE_TYPES.MIST };
+    board[2][4] = { owner: PLAYER_IDS.HUMAN, type: PIECE_TYPES.SPINE };
+
+    const state = {
+      board,
+      energy: { [PLAYER_IDS.AI]: 0, [PLAYER_IDS.HUMAN]: 0 },
+    };
+
+    // GreedyAI walks into the trap
+    const greedyMove = GreedyAI.selectMove(state, () => 0);
+    expect(greedyMove.type).toBe(ACTION_TYPES.ATTACK);
+    expect(greedyMove.to).toEqual({ row: 2, col: 3 });
+
+    // MinimaxAI sees the counter-attack and avoids (2, 3)
+    const minimaxMove = MinimaxAI.selectMove(state, () => 0);
+    expect(minimaxMove).not.toBeNull();
+    expect(minimaxMove.to).not.toEqual({ row: 2, col: 3 });
+  });
+
+  it('returns null when AI has no legal actions', () => {
+    const board = emptyBoard();
+    const state = { board, energy: { [PLAYER_IDS.AI]: 0, [PLAYER_IDS.HUMAN]: 0 } };
+    expect(MinimaxAI.selectMove(state, () => 0)).toBeNull();
+  });
+
+  it('handles depth 3 search and terminal states (no human pieces / no human moves)', () => {
+    const board = emptyBoard();
+    board[0][0] = { owner: PLAYER_IDS.AI, type: PIECE_TYPES.ROCK };
+    board[0][1] = { owner: PLAYER_IDS.HUMAN, type: PIECE_TYPES.MIST };
+    const state = { board, energy: { [PLAYER_IDS.AI]: 0, [PLAYER_IDS.HUMAN]: 0 } };
+
+    // Depth 3 exercises maximizing=true branch and humanCount===0 terminal branch
+    const move = MinimaxAI.selectMove(state, () => 0, 3);
+    expect(move).toEqual({
+      type: ACTION_TYPES.ATTACK,
+      from: { row: 0, col: 0 },
+      to: { row: 0, col: 1 },
+    });
   });
 });
