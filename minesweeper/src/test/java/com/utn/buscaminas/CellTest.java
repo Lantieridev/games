@@ -55,4 +55,24 @@ public class CellTest {
                     "expected the colored string for " + count + " adjacent mines to contain the number");
         }
     }
+
+    @Test
+    public void toggleFlag_unrevealedCell_togglesFlagAndRendersMarker() {
+        Cell cell = new Cell();
+        assertFalse(cell.isFlagged());
+        assertEquals("[?]", cell.toString());
+
+        cell.toggleFlag();
+        assertTrue(cell.isFlagged());
+        assertEquals("[F]", cell.toString());
+        assertTrue(cell.toColoredString().contains("[F]"));
+
+        cell.toggleFlag();
+        assertFalse(cell.isFlagged());
+        assertEquals("[?]", cell.toString());
+
+        cell.reveal();
+        cell.toggleFlag();
+        assertFalse(cell.isFlagged());
+    }
 }

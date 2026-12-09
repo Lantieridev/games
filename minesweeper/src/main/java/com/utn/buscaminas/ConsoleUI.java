@@ -71,7 +71,8 @@ public class ConsoleUI {
 
         while (!game.isGameOver()) {
             displayBoard(game.getBoard());
-            System.out.print("\nIngrese coordenadas (fila columna) o 'Q' para salir: ");
+            System.out.println("Minas restantes: " + game.getRemainingMines());
+            System.out.print("\nIngrese coordenadas (fila columna), 'F fila columna' para bandera, o 'Q' para salir: ");
             String input = scanner.nextLine().trim();
 
             if (input.equalsIgnoreCase("Q")) {
@@ -81,16 +82,23 @@ public class ConsoleUI {
 
             try {
                 String[] parts = input.split("\\s+");
-                if (parts.length != 2) throw new Exception();
-
-                int r = Integer.parseInt(parts[0]);
-                int c = Integer.parseInt(parts[1]);
-
-                if (!game.revealCell(r, c)) {
-                    System.out.println("Coordenada invalida o ya revelada.");
+                if (parts.length == 3 && parts[0].equalsIgnoreCase("F")) {
+                    int r = Integer.parseInt(parts[1]);
+                    int c = Integer.parseInt(parts[2]);
+                    if (!game.toggleFlag(r, c)) {
+                        System.out.println("Coordenada invalida o ya revelada.");
+                    }
+                } else if (parts.length == 2) {
+                    int r = Integer.parseInt(parts[0]);
+                    int c = Integer.parseInt(parts[1]);
+                    if (!game.revealCell(r, c)) {
+                        System.out.println("Coordenada invalida o ya revelada.");
+                    }
+                } else {
+                    throw new Exception();
                 }
             } catch (Exception e) {
-                System.out.println("Entrada invalida. Use el formato: fila columna (ej: 0 0)");
+                System.out.println("Entrada invalida. Use: fila columna (ej: 0 0) o F fila columna");
             }
         }
 

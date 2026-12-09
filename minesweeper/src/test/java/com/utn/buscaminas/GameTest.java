@@ -77,12 +77,38 @@ public class GameTest {
         }
         
         assertFalse(game.revealCell(0, 0));
+        assertFalse(game.toggleFlag(0, 0));
     }
 
     @Test
     public void testGetPlayerName_ReturnsTheNamePassedToConstructor() {
         Game game = new Game("Ada", Difficulty.EASY, 7L);
         assertEquals("Ada", game.getPlayerName());
+    }
+
+    @Test
+    public void toggleFlag_andRemainingMines_tracksFlagsAndBlocksReveal() {
+        Game game = new Game("Player", Difficulty.EASY, 7L);
+        int initialMines = game.getRemainingMines();
+        assertEquals(Difficulty.EASY.getMines(), initialMines);
+
+        assertTrue(game.toggleFlag(0, 0));
+        assertTrue(game.getBoard().getCell(0, 0).isFlagged());
+        assertEquals(initialMines - 1, game.getRemainingMines());
+
+        // Revealing a flagged cell is a no-op
+        assertTrue(game.revealCell(0, 0));
+        assertFalse(game.getBoard().getCell(0, 0).isRevealed());
+
+        // Unflagging restores remaining mines
+        assertTrue(game.toggleFlag(0, 0));
+        assertFalse(game.getBoard().getCell(0, 0).isFlagged());
+        assertEquals(initialMines, game.getRemainingMines());
+
+        // Out of bounds / revealed / game over
+        assertFalse(game.toggleFlag(-1, 0));
+        game.revealCell(0, 0);
+        assertFalse(game.toggleFlag(0, 0));
     }
 
     @Test

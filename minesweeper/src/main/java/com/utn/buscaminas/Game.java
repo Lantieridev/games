@@ -31,6 +31,9 @@ public class Game {
         if (cell == null || cell.isRevealed()) {
             return false;
         }
+        if (cell.isFlagged()) {
+            return true;
+        }
 
         if (firstMove) {
             firstMove = false;
@@ -82,6 +85,31 @@ public class Game {
 
     public Board getBoard() {
         return board;
+    }
+
+    public boolean toggleFlag(int r, int c) {
+        if (isGameOver) {
+            return false;
+        }
+        Cell cell = board.getCell(r, c);
+        if (cell == null || cell.isRevealed()) {
+            return false;
+        }
+        cell.toggleFlag();
+        return true;
+    }
+
+    public int getRemainingMines() {
+        int flagged = 0;
+        int size = board.getSize();
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) {
+                if (board.getCell(r, c).isFlagged()) {
+                    flagged++;
+                }
+            }
+        }
+        return board.getMinesCount() - flagged;
     }
 
     public boolean isGameOver() {

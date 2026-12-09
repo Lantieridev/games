@@ -3,11 +3,13 @@ package com.utn.buscaminas;
 public class Cell {
     private boolean isMined;
     private boolean isRevealed;
+    private boolean isFlagged;
     private int adjacentMines;
 
     public Cell() {
         this.isMined = false;
         this.isRevealed = false;
+        this.isFlagged = false;
         this.adjacentMines = 0;
     }
 
@@ -21,6 +23,16 @@ public class Cell {
 
     public boolean isRevealed() {
         return isRevealed;
+    }
+
+    public boolean isFlagged() {
+        return isFlagged;
+    }
+
+    public void toggleFlag() {
+        if (!isRevealed) {
+            isFlagged = !isFlagged;
+        }
     }
 
     public void reveal() {
@@ -43,7 +55,7 @@ public class Cell {
     @Override
     public String toString() {
         if (!isRevealed) {
-            return "[?]";
+            return isFlagged ? "[F]" : "[?]";
         }
         if (isMined) {
             return "[*]";
@@ -64,7 +76,7 @@ public class Cell {
         String CYAN = "[36m";
 
         if (!isRevealed) {
-            return CYAN + "[?]" + RESET;
+            return isFlagged ? YELLOW + "[F]" + RESET : CYAN + "[?]" + RESET;
         }
         if (isMined) {
             return RED + "[*]" + RESET;
