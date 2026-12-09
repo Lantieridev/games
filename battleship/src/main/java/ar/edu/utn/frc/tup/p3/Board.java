@@ -23,17 +23,17 @@ public class Board {
     /**
      * Letter to represent the water object in the board
      */
-    private static final String WATER = "\u001B[34m~";
+    private static final String WATER = AnsiColors.BLUE + "~";
 
     /**
      * Letter to represent the ship object in the board
      */
-    private static final String SHIP = "\u001B[32mS";
+    private static final String SHIP = AnsiColors.GREEN + "S";
 
     /**
      * Letter to represent a hide cell in the board
      */
-    private static final String HIDE = "\u001B[36m·";
+    private static final String HIDE = AnsiColors.CYAN + "·";
 
     /**
      * Board to draw in the screen
@@ -64,8 +64,8 @@ public class Board {
      *
      */
     public void drawBoard() {
-        String RESET = "\u001B[0m";
-        String CYAN = "\u001B[36m";
+        String RESET = AnsiColors.RESET;
+        String CYAN = AnsiColors.CYAN;
         StringBuilder sb = new StringBuilder();
         sb.append(CYAN + "    0   1   2   3   4   5   6   7   8   9\n" + RESET);
         sb.append(CYAN + "  ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐\n" + RESET);
