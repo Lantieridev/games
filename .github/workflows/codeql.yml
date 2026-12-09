@@ -50,8 +50,9 @@ jobs:
         # pom.xml modules, no root pom.xml) — build each module explicitly instead. CodeQL
         # traces this step automatically since build-mode is "manual".
         run: |
-          for dir in poker escoba-15 battleship minesweeper dominio-elemental; do
-            mvn -B -f "$dir/pom.xml" compile
+          for pom in $(find . -mindepth 2 -maxdepth 2 -name pom.xml | sort); do
+            echo "Compiling $pom"
+            mvn -B -f "$pom" compile
           done
 
       - name: Perform CodeQL Analysis
