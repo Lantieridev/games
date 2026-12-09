@@ -104,4 +104,25 @@ describe('MinimaxAI', () => {
     expect(minimaxMove).not.toBeNull();
     expect(minimaxMove.to).not.toEqual({ row: 2, col: 3 });
   });
+
+  it('returns null when AI has no legal actions', () => {
+    const board = emptyBoard();
+    const state = { board, energy: { [PLAYER_IDS.AI]: 0, [PLAYER_IDS.HUMAN]: 0 } };
+    expect(MinimaxAI.selectMove(state, () => 0)).toBeNull();
+  });
+
+  it('handles depth 3 search and terminal states (no human pieces / no human moves)', () => {
+    const board = emptyBoard();
+    board[0][0] = { owner: PLAYER_IDS.AI, type: PIECE_TYPES.ROCK };
+    board[0][1] = { owner: PLAYER_IDS.HUMAN, type: PIECE_TYPES.MIST };
+    const state = { board, energy: { [PLAYER_IDS.AI]: 0, [PLAYER_IDS.HUMAN]: 0 } };
+
+    // Depth 3 exercises maximizing=true branch and humanCount===0 terminal branch
+    const move = MinimaxAI.selectMove(state, () => 0, 3);
+    expect(move).toEqual({
+      type: ACTION_TYPES.ATTACK,
+      from: { row: 0, col: 0 },
+      to: { row: 0, col: 1 },
+    });
+  });
 });
