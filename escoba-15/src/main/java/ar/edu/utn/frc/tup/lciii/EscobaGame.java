@@ -1,5 +1,7 @@
 package ar.edu.utn.frc.tup.lciii;
 
+import ar.edu.utn.frc.tup.lciii.terminal.LetterByLetterPrinter;
+
 import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

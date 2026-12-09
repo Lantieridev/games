@@ -1,5 +1,7 @@
 package ar.edu.utn.frc.tup.piii;
 
+import ar.edu.utn.frc.tup.lciii.terminal.LetterByLetterPrinter;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
