@@ -77,6 +77,7 @@ public class GameTest {
         }
         
         assertFalse(game.revealCell(0, 0));
+        assertFalse(game.toggleFlag(0, 0));
     }
 
     @Test
@@ -103,6 +104,11 @@ public class GameTest {
         assertTrue(game.toggleFlag(0, 0));
         assertFalse(game.getBoard().getCell(0, 0).isFlagged());
         assertEquals(initialMines, game.getRemainingMines());
+
+        // Out of bounds / revealed / game over
+        assertFalse(game.toggleFlag(-1, 0));
+        game.revealCell(0, 0);
+        assertFalse(game.toggleFlag(0, 0));
     }
 
     @Test

@@ -154,4 +154,13 @@ public class ConsoleUITest {
         assertFalse(output.contains("No hay victorias registradas."));
         assertTrue(output.contains("Victorias: 1") || output.contains("CAMPO DESPEJADO"));
     }
+
+    @Test
+    public void testFlagCommand_FlagsCellAndHandlesInvalidCoordinates() {
+        provideInput("TestPlayer\n1\nF 0 0\nF 99 99\nQ\nN\n");
+        seededUi().start();
+        String output = outContent.toString();
+        assertTrue(output.contains("Minas restantes: 9"));
+        assertTrue(output.contains("Coordenada invalida o ya revelada."));
+    }
 }

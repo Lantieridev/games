@@ -70,5 +70,9 @@ public class CellTest {
         cell.toggleFlag();
         assertFalse(cell.isFlagged());
         assertEquals("[?]", cell.toString());
+
+        cell.reveal();
+        cell.toggleFlag();
+        assertFalse(cell.isFlagged());
     }
 }
