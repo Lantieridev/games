@@ -32,7 +32,13 @@ public class AppRoundPlayer extends RoundPlayer {
     }
 
     private Card getCardToDiscard() {
-        return this.getHandCards().get(this.getHandCards().size() - 1);
+        return this.getHandCards().stream()
+                .min(Comparator
+                        .comparing((Card c) -> c.equals(SEVEN_ORO))
+                        .thenComparing(c -> c.getValue() == 7)
+                        .thenComparing(c -> c.getCardSuit() == CardSuit.OROS)
+                        .thenComparingInt(Card::getValue))
+                .orElseThrow();
     }
 
     /**
