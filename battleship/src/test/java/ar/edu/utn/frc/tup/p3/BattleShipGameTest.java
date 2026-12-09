@@ -100,4 +100,57 @@ class BattleShipGameTest {
         assertTrue(output.contains("3"));
         assertTrue(output.contains("1"));
     }
+
+    @Test
+    void generateAppFleetPositions_placesContiguousShipsOfExpectedSizes() {
+        game.generateAppFleetPositions();
+        List<Ship> fleet = game.getAppShips();
+        assertEquals(20, fleet.size());
+
+        // Group cells into 4-connected components
+        java.util.Set<Position> remaining = new java.util.HashSet<>();
+        for (Ship s : fleet) {
+            remaining.add(s.getPosition());
+        }
+        java.util.List<Integer> componentSizes = new java.util.ArrayList<>();
+        while (!remaining.isEmpty()) {
+            Position start = remaining.iterator().next();
+            java.util.Queue<Position> queue = new java.util.LinkedList<>();
+            java.util.List<Position> component = new java.util.ArrayList<>();
+            queue.add(start);
+            remaining.remove(start);
+            while (!queue.isEmpty()) {
+                Position curr = queue.poll();
+                component.add(curr);
+                int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+                for (int[] d : dirs) {
+                    Position next = new Position(curr.getRow() + d[0], curr.getColumn() + d[1]);
+                    if (remaining.remove(next)) {
+                        queue.add(next);
+                    }
+                }
+            }
+            componentSizes.add(component.size());
+            boolean sameRow = component.stream().map(Position::getRow).distinct().count() == 1;
+            boolean sameCol = component.stream().map(Position::getColumn).distinct().count() == 1;
+            assertTrue(sameRow || sameCol, "Ship component must be a straight line: " + component);
+        }
+        componentSizes.sort(java.util.Comparator.reverseOrder());
+        assertEquals(List.of(5, 4, 3, 3, 3, 2), componentSizes);
+    }
+
+    @Test
+    void canPlaceShip_rejectsOutOfBoundsAndOverlapping() {
+        List<Ship> fleet = new java.util.ArrayList<>();
+        assertTrue(game.canPlaceShip(fleet, new Position(0, 0), 4, true));
+        assertTrue(game.placeShip(fleet, new Position(0, 0), 4, true));
+        assertEquals(4, fleet.size());
+
+        // Overlapping
+        org.junit.jupiter.api.Assertions.assertFalse(game.canPlaceShip(fleet, new Position(0, 2), 3, false));
+        // Out of bounds horizontal
+        org.junit.jupiter.api.Assertions.assertFalse(game.canPlaceShip(fleet, new Position(0, 8), 3, true));
+        // Out of bounds vertical
+        org.junit.jupiter.api.Assertions.assertFalse(game.canPlaceShip(fleet, new Position(8, 0), 3, false));
+    }
 }
