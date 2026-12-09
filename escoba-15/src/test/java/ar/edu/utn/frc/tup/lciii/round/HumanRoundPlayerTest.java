@@ -1,8 +1,10 @@
 package ar.edu.utn.frc.tup.lciii.round;
 
+import ar.edu.utn.frc.tup.lciii.terminal.LetterByLetterPrinter;
+
 import ar.edu.utn.frc.tup.lciii.Card;
 import ar.edu.utn.frc.tup.lciii.CardSuit;
-import ar.edu.utn.frc.tup.lciii.LetterByLetterPrinter;
+import ar.edu.utn.frc.tup.lciii.terminal.LetterByLetterPrinter;
 import ar.edu.utn.frc.tup.lciii.User;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
