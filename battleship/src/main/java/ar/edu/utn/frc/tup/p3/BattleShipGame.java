@@ -1,6 +1,8 @@
 package ar.edu.utn.frc.tup.p3;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
@@ -33,6 +35,8 @@ public class BattleShipGame {
      * Numero de barcos requeridos para jugar
      */
     private static final Integer FLEET_SIZE = 20;
+
+    private final Deque<Position> targetQueue = new ArrayDeque<>();
 
     /**
      * Scanner para capturar las entradas del usuario
@@ -236,20 +240,45 @@ public class BattleShipGame {
      * @see #generateAppFleetPositions()
      * @see #getRandomPosition()
      */
-    public void generateAppShot() {
-        Position randomShot;
-        do {
-            randomShot = this.getRandomPosition();
-        } while (!isAvailableShot(appShots, randomShot));
+    public List<Position> getAppShots() {
+        return appShots;
+    }
 
-        this.appShots.add(randomShot);
+    public void generateAppShot() {
+        Position shot = null;
+        while (!targetQueue.isEmpty()) {
+            Position candidate = targetQueue.poll();
+            if (isAvailableShot(appShots, candidate)) {
+                shot = candidate;
+                break;
+            }
+        }
+        if (shot == null) {
+            do {
+                shot = this.getRandomPosition();
+            } while (!isAvailableShot(appShots, shot));
+        }
+
+        this.appShots.add(shot);
         System.out.println(YELLOW + "\n--- TURNO DEL ENEMIGO ---" + RESET);
-        if(this.impactEnemyShip(playerShips, randomShot)) {
-            System.out.println(RED + "¡ALERTA! El enemigo impactó uno de tus barcos en " + randomShot.getRow() + " " + randomShot.getColumn() + RESET);
-            appEnemyFleetBoard.setShipOnBoard(randomShot);
+        if (this.impactEnemyShip(playerShips, shot)) {
+            System.out.println(RED + "¡ALERTA! El enemigo impactó uno de tus barcos en " + shot.getRow() + " " + shot.getColumn() + RESET);
+            appEnemyFleetBoard.setShipOnBoard(shot);
+            enqueueAdjacentTargets(shot);
         } else {
-            System.out.println(CYAN + "El enemigo disparó al agua en " + randomShot.getRow() + " " + randomShot.getColumn() + RESET);
-            appEnemyFleetBoard.setWaterOnBoard(randomShot);
+            System.out.println(CYAN + "El enemigo disparó al agua en " + shot.getRow() + " " + shot.getColumn() + RESET);
+            appEnemyFleetBoard.setWaterOnBoard(shot);
+        }
+    }
+
+    private void enqueueAdjacentTargets(Position hit) {
+        int[][] deltas = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        for (int[] d : deltas) {
+            int r = hit.getRow() + d[0];
+            int c = hit.getColumn() + d[1];
+            if (r >= 0 && r < 10 && c >= 0 && c < 10) {
+                targetQueue.add(new Position(r, c));
+            }
         }
     }
 
