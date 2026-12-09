@@ -46,11 +46,12 @@ jobs:
 
       - if: matrix.language == 'java-kotlin'
         name: Build all Java modules
-        # Autobuild can't detect a single build command in this monorepo (5 independent
-        # pom.xml modules, no root pom.xml) — build each module explicitly instead. CodeQL
-        # traces this step automatically since build-mode is "manual".
+        # Install shared-terminal-ui first so poker and escoba-15 resolve it,
+        # then compile every standalone Java module. CodeQL traces this step
+        # automatically since build-mode is "manual".
         run: |
-          for pom in $(find . -mindepth 2 -maxdepth 2 -name pom.xml | sort); do
+          mvn -B -f shared-terminal-ui/pom.xml install -DskipTests
+          for pom in $(find . -mindepth 2 -maxdepth 2 -name pom.xml ! -path './shared-terminal-ui/pom.xml' | sort); do
             echo "Compiling $pom"
             mvn -B -f "$pom" compile
           done
