@@ -36,6 +36,11 @@ public class BattleShipGame {
      */
     private static final Integer FLEET_SIZE = 20;
 
+    /**
+     * Standard fleet ship sizes summing to FLEET_SIZE (20).
+     */
+    private static final int[] FLEET_SHIP_SIZES = {5, 4, 3, 3, 3, 2};
+
     private final Deque<Position> targetQueue = new ArrayDeque<>();
 
     /**
@@ -145,13 +150,75 @@ public class BattleShipGame {
      * @see #getRandomPosition()
      *
      */
-    public void generateAppFleetPositions() {
-        do {
-            Position position = this.getRandomPosition();
-            if(isAvailablePosition(appShips, position)) {
-                this.appShips.add(new Ship(position, ShipStatus.AFLOAT));
+    public List<Ship> getAppShips() {
+        return appShips;
+    }
+
+    public boolean canPlaceShip(List<Ship> fleet, Position start, int size, boolean horizontal) {
+        return canPlaceShip(fleet, start, size, horizontal, false);
+    }
+
+    private boolean canPlaceShip(List<Ship> fleet, Position start, int size, boolean horizontal, boolean requireNoAdjacent) {
+        for (int i = 0; i < size; i++) {
+            int row = horizontal ? start.getRow() : start.getRow() + i;
+            int col = horizontal ? start.getColumn() + i : start.getColumn();
+            if (row < 0 || row >= 10 || col < 0 || col >= 10) {
+                return false;
             }
-        } while (this.appShips.size() < FLEET_SIZE);
+            Position cell = new Position(row, col);
+            if (!isAvailablePosition(fleet, cell)) {
+                return false;
+            }
+            if (requireNoAdjacent && hasAdjacentShip(fleet, cell)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean hasAdjacentShip(List<Ship> fleet, Position cell) {
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int[] d : dirs) {
+            Position neighbor = new Position(cell.getRow() + d[0], cell.getColumn() + d[1]);
+            if (!isAvailablePosition(fleet, neighbor)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean placeShip(List<Ship> fleet, Position start, int size, boolean horizontal) {
+        if (!canPlaceShip(fleet, start, size, horizontal)) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            int row = horizontal ? start.getRow() : start.getRow() + i;
+            int col = horizontal ? start.getColumn() + i : start.getColumn();
+            fleet.add(new Ship(new Position(row, col), ShipStatus.AFLOAT));
+        }
+        return true;
+    }
+
+    public void generateAppFleetPositions() {
+        java.util.Random random = new java.util.Random();
+        for (int size : FLEET_SHIP_SIZES) {
+            boolean placed = false;
+            for (int attempt = 0; attempt < 200 && !placed; attempt++) {
+                Position start = this.getRandomPosition();
+                boolean horizontal = random.nextBoolean();
+                if (canPlaceShip(appShips, start, size, horizontal, true)) {
+                    placeShip(appShips, start, size, horizontal);
+                    placed = true;
+                }
+            }
+            while (!placed) {
+                Position start = this.getRandomPosition();
+                boolean horizontal = random.nextBoolean();
+                if (placeShip(appShips, start, size, horizontal)) {
+                    placed = true;
+                }
+            }
+        }
         appFleetBoard.setShipPositions(appShips);
     }
 
@@ -172,17 +239,36 @@ public class BattleShipGame {
      *
      */
     public void getPlayerFleetPositions() {
-        System.out.println(YELLOW + "\nFase de Posicionamiento: Ubica tus " + FLEET_SIZE + " barcos." + RESET);
-        while (this.playerShips.size() < FLEET_SIZE) {
-            System.out.println("Barco #" + (playerShips.size() + 1));
-            Position position = this.getPosition();
-            if(isAvailablePosition(playerShips, position)) {
-                this.playerShips.add(new Ship(position, ShipStatus.AFLOAT));
-            } else {
-                System.out.println(RED + "¡Error! Ya tienes un barco en esa posición." + RESET);
+        System.out.println(YELLOW + "\nFase de Posicionamiento: Ubica tus " + FLEET_SHIP_SIZES.length + " barcos (" + FLEET_SIZE + " casillas)." + RESET);
+        for (int i = 0; i < FLEET_SHIP_SIZES.length; i++) {
+            int size = FLEET_SHIP_SIZES[i];
+            boolean placed = false;
+            while (!placed) {
+                System.out.println("Barco #" + (i + 1) + " (tamaño " + size + ")");
+                Position position = this.getPosition();
+                boolean horizontal = askOrientation();
+                if (placeShip(playerShips, position, size, horizontal)) {
+                    placed = true;
+                } else {
+                    System.out.println(RED + "¡Error! El barco sale del tablero o se superpone con otro." + RESET);
+                }
             }
         }
         playerFleetBoard.setShipPositions(playerShips);
+    }
+
+    private boolean askOrientation() {
+        while (true) {
+            System.out.println("Orientación (H = horizontal, V = vertical):");
+            String input = scanner.nextLine().trim().toUpperCase();
+            if ("H".equals(input)) {
+                return true;
+            }
+            if ("V".equals(input)) {
+                return false;
+            }
+            System.out.println(RED + "Error: ingrese 'H' o 'V'." + RESET);
+        }
     }
 
     /**
