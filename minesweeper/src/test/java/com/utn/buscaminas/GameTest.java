@@ -86,6 +86,26 @@ public class GameTest {
     }
 
     @Test
+    public void toggleFlag_andRemainingMines_tracksFlagsAndBlocksReveal() {
+        Game game = new Game("Player", Difficulty.EASY, 7L);
+        int initialMines = game.getRemainingMines();
+        assertEquals(Difficulty.EASY.getMines(), initialMines);
+
+        assertTrue(game.toggleFlag(0, 0));
+        assertTrue(game.getBoard().getCell(0, 0).isFlagged());
+        assertEquals(initialMines - 1, game.getRemainingMines());
+
+        // Revealing a flagged cell is a no-op
+        assertTrue(game.revealCell(0, 0));
+        assertFalse(game.getBoard().getCell(0, 0).isRevealed());
+
+        // Unflagging restores remaining mines
+        assertTrue(game.toggleFlag(0, 0));
+        assertFalse(game.getBoard().getCell(0, 0).isFlagged());
+        assertEquals(initialMines, game.getRemainingMines());
+    }
+
+    @Test
     public void testRevealCell_OutOfBounds_ReturnsFalseWithoutThrowing() {
         Game game = new Game("Player", Difficulty.EASY, 7L);
         assertFalse(game.revealCell(-1, 0));
