@@ -94,7 +94,7 @@ npm run test:coverage   # JS games — Vitest + coverage thresholds
 
 `poker`, `escoba-15`, and `battleship` have documented, real coverage gaps below the other four (mostly `Scanner`-driven interactive loops and combinatorial logic like poker's hand evaluator) — each gate is set to that honest current floor rather than a number the build can't actually meet, and noted here rather than papered over with fake tests.
 
-CI (`.github/workflows/ci.yml`) runs every game's real gate on every push — a Java game matrix (`mvn verify`) and a JS game matrix (`npm run test:coverage`).
+CI (`.github/workflows/ci.yml`) runs every game's real gate on every push — a Java game matrix (`mvn verify`) and a JS game matrix (`npm run test:coverage`). CodeQL (`.github/workflows/codeql.yml`) discovers all Java modules dynamically via `pom.xml`, so adding a new Java module only requires adding it to the `ci.yml` matrix.
 
 ## History
 
