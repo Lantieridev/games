@@ -6,6 +6,7 @@ public class Board {
     private final int size;
     private final int minesCount;
     private final Cell[][] grid;
+    private final Random random;
 
     public Board(Difficulty difficulty) {
         this(difficulty, new Random());
@@ -24,8 +25,28 @@ public class Board {
         this.size = difficulty.getSize();
         this.minesCount = difficulty.getMines();
         this.grid = new Cell[size][size];
+        this.random = random;
         initializeGrid();
         placeMines(random);
+        calculateAdjacentMines();
+    }
+
+    /**
+     * Moves a mine away from (row, col) to another unmined cell and recalculates
+     * adjacent mine counts, preserving total mine count for first-click safety.
+     */
+    public void relocateMine(int row, int col) {
+        if (row < 0 || row >= size || col < 0 || col >= size || !grid[row][col].isMined()) {
+            return;
+        }
+        grid[row][col].setMined(false);
+        int r;
+        int c;
+        do {
+            r = random.nextInt(size);
+            c = random.nextInt(size);
+        } while ((r == row && c == col) || grid[r][c].isMined());
+        grid[r][c].setMined(true);
         calculateAdjacentMines();
     }
 

@@ -5,6 +5,7 @@ public class Game {
     private final Board board;
     private boolean isGameOver;
     private boolean isWon;
+    private boolean firstMove = true;
 
     public Game(String playerName, Difficulty difficulty) {
         this.playerName = playerName;
@@ -29,6 +30,13 @@ public class Game {
         Cell cell = board.getCell(r, c);
         if (cell == null || cell.isRevealed()) {
             return false;
+        }
+
+        if (firstMove) {
+            firstMove = false;
+            if (cell.isMined()) {
+                board.relocateMine(r, c);
+            }
         }
 
         cell.reveal();
