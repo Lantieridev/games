@@ -80,7 +80,7 @@ flowchart LR
     JS --> CI
 ```
 
-Cada juego es independiente — sin dependencias cruzadas entre carpetas, solo comparten el CI root que corre el gate real de cada uno.
+Each game is independent — no cross-folder dependencies; they only share the root CI that runs each project's real gate.
 
 ## Testing
 
