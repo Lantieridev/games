@@ -40,3 +40,8 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+  - package-ecosystem: maven
+    directory: "/shared-terminal-ui"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
