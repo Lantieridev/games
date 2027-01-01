@@ -373,6 +373,41 @@ describe('tiles and attempts text', () => {
     });
 });
 
+describe('partial pages', () => {
+    const INPUT_ONLY = '<input id="letter-input" />';
+
+    beforeEach(() => {
+        document.body.innerHTML = INPUT_ONLY;
+        state.word = 'GO';
+        state.guessedLetters = ['G'];
+    });
+
+    it('still records a win when only the input is on the page', () => {
+        setLetter('O');
+        attemptLetter();
+        expect(state.isGameOver).toBe(true);
+        expect(state.wins).toBe(1);
+        expect(localStorage.getItem('hangman_wins')).toBe('1');
+        expect(document.getElementById('letter-input').disabled).toBe(true);
+    });
+
+    it('still records a loss when only the input is on the page', () => {
+        state.remainingAttempts = 1;
+        setLetter('Z');
+        attemptLetter();
+        expect(state.isGameOver).toBe(true);
+        expect(state.remainingAttempts).toBe(0);
+        expect(state.wins).toBe(0);
+    });
+
+    it('starts a game on load even without any of the controls', () => {
+        document.body.innerHTML = '';
+        document.dispatchEvent(new Event('DOMContentLoaded'));
+        expect(state.guessedLetters).toEqual([]);
+        expect(Object.values(CATEGORIES).flat()).toContain(state.word);
+    });
+});
+
 describe('animation hooks', () => {
     it('marks only the last guessed letter as fresh', () => {
         state.word = 'CODE';
