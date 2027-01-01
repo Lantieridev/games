@@ -125,4 +125,16 @@ describe('MinimaxAI', () => {
       to: { row: 0, col: 1 },
     });
   });
+
+  it('still avoids the counter-attack at depth 4, where replies get pruned', () => {
+    const board = emptyBoard();
+    board[2][2] = { owner: PLAYER_IDS.AI, type: PIECE_TYPES.ROCK };
+    board[2][3] = { owner: PLAYER_IDS.HUMAN, type: PIECE_TYPES.MIST };
+    board[2][4] = { owner: PLAYER_IDS.HUMAN, type: PIECE_TYPES.SPINE };
+    const state = { board, energy: { [PLAYER_IDS.AI]: 0, [PLAYER_IDS.HUMAN]: 0 } };
+
+    const move = MinimaxAI.selectMove(state, () => 0, 4);
+    expect(move).not.toBeNull();
+    expect(move.to).not.toEqual({ row: 2, col: 3 });
+  });
 });

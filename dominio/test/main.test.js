@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mountFixture } from './helpers/domFixture.js';
-import { saveRankingEntry } from '../src/storageManager.js';
+import { loadPlayerName, saveRankingEntry } from '../src/storageManager.js';
 
 const MINI_BOARD = {
   id: 'mini',
@@ -143,6 +143,20 @@ describe('main() boot wiring', () => {
     Object.defineProperty(backdropClick, 'target', { value: modal });
     modal.dispatchEvent(backdropClick);
     expect(modal.open).toBe(false);
+  });
+
+  it('saves the player name as soon as it changes, trimmed and never blank', async () => {
+    mockFetchOk([MINI_BOARD]);
+    await bootApp();
+    const nameInput = document.getElementById('player-name');
+
+    nameInput.value = '  Ana ';
+    nameInput.dispatchEvent(new Event('change'));
+    expect(loadPlayerName('none')).toBe('Ana');
+
+    nameInput.value = '   ';
+    nameInput.dispatchEvent(new Event('change'));
+    expect(loadPlayerName('none')).toBe('Jugador');
   });
 
   it('defaults to "Jugador" when the name field is left blank and honors the "normal" difficulty', async () => {

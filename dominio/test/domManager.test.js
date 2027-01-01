@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { DOMManager } from '../src/domManager.js';
 import { GameState } from '../src/gameState.js';
 import { ACTION_TYPES, PLAYER_IDS } from '../src/types.js';
@@ -143,6 +143,13 @@ describe('board click interaction', () => {
 });
 
 describe('keyboard interaction', () => {
+  // startGame() in main.js reveals the game screen before init(); elements in a
+  // hidden screen cannot take focus.
+  beforeEach(() => {
+    document.getElementById('setup-screen').hidden = true;
+    document.getElementById('game-screen').hidden = false;
+  });
+
   it('arrow keys move focus within board bounds', () => {
     const gs = new GameState(CLASSIC);
     const dm = new DOMManager(gs);
@@ -476,5 +483,16 @@ describe('score bump', () => {
     el.classList.remove('score-bump');
     dm._setScore(el, 10);
     expect(el.classList.contains('score-bump')).toBe(false);
+  });
+});
+
+describe('animation queue', () => {
+  it('keeps playing later animations after one fails', async () => {
+    const dm = new DOMManager(new GameState(CLASSIC));
+    const next = vi.fn();
+    dm._queueAnimation(() => Promise.reject(new Error('animation failed')));
+    dm._queueAnimation(next);
+    await dm._animChain;
+    expect(next).toHaveBeenCalledTimes(1);
   });
 });
