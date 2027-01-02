@@ -469,6 +469,27 @@ describe('destroy', () => {
 
     expect(() => gs._emit('energy-changed', { owner: 'human', newEnergy: 9 })).not.toThrow();
   });
+
+  it('removes button listeners so re-initializing does not duplicate dominio:quit', () => {
+    const gs1 = new GameState(CLASSIC);
+    const dm1 = new DOMManager(gs1);
+    dm1.init();
+    dm1.destroy();
+
+    const gs2 = new GameState(CLASSIC);
+    const dm2 = new DOMManager(gs2);
+    dm2.init();
+
+    let quitCount = 0;
+    const onQuit = () => { quitCount++; };
+    document.addEventListener('dominio:quit', onQuit);
+
+    document.getElementById('quit-btn').click();
+    document.removeEventListener('dominio:quit', onQuit);
+    dm2.destroy();
+
+    expect(quitCount).toBe(1);
+  });
 });
 
 describe('score bump', () => {
