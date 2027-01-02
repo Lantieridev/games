@@ -96,6 +96,12 @@ npm run test:coverage   # JS games — Vitest + coverage thresholds
 
 CI (`.github/workflows/ci.yml`) runs every game's real gate on every push — a Java game matrix (`mvn verify`) and a JS game matrix (`npm run test:coverage`). CodeQL (`.github/workflows/codeql.yml`) discovers all Java modules dynamically via `pom.xml`, so adding a new Java module only requires adding it to the `ci.yml` matrix.
 
+To enable the versioned pre-commit hook (secret scan + compile/test on staged folders), run once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## History
 
 Each of these started as an individual academic assignment (UTN FRC, Backend/Frontend Programming) and was later cleaned up, bug-fixed, and brought up to a real testing bar for the portfolio. They were consolidated here from separate repos on 2026-07-09 to keep the profile focused — the original repos are archived, not deleted.
