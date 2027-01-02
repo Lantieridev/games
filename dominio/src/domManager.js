@@ -28,6 +28,7 @@ export class DOMManager {
     this._validMoves = [];
     this._animChain  = Promise.resolve();
     this._gsHandlers = {};            // event name → bound handler (for cleanup)
+    this._ac         = null;          // AbortController for DOM listeners
   }
 
   // ── Public API ────────────────────────────────────────────────────
@@ -37,6 +38,7 @@ export class DOMManager {
    * @param {string} playerName — shown in the player HUD
    */
   init(playerName = 'Jugador') {
+    this._ac = new AbortController();
     this._buildBoardGrid();
     this._subscribeToGameState();
     this._attachInputHandlers();
@@ -51,9 +53,8 @@ export class DOMManager {
     for (const [evt, handler] of Object.entries(this._gsHandlers)) {
       this._gs.removeEventListener(evt, handler);
     }
-    const board = document.getElementById('board');
-    board?.removeEventListener('click',   this._boardClickHandler);
-    board?.removeEventListener('keydown', this._boardKeyHandler);
+    this._ac?.abort();
+    this._ac = null;
   }
 
   /**
@@ -244,11 +245,10 @@ export class DOMManager {
   // ── Input handlers ────────────────────────────────────────────────
 
   _attachInputHandlers() {
-    this._boardClickHandler = this._handleBoardClick.bind(this);
-    this._boardKeyHandler   = this._handleBoardKeydown.bind(this);
+    const { signal } = this._ac;
     const board = document.getElementById('board');
-    board.addEventListener('click',   this._boardClickHandler);
-    board.addEventListener('keydown', this._boardKeyHandler);
+    board.addEventListener('click',   e => this._handleBoardClick(e),   { signal });
+    board.addEventListener('keydown', e => this._handleBoardKeydown(e), { signal });
   }
 
   _handleBoardClick(e) {
@@ -340,11 +340,12 @@ export class DOMManager {
   // ── Action bar ────────────────────────────────────────────────────
 
   _setupActionBar() {
+    const { signal } = this._ac;
     document.getElementById('mutate-btn').addEventListener('click', () => {
       const mutate = this._validMoves.find(m => m.type === ACTION_TYPES.MUTATE);
       if (mutate) { this._clearSelection(); this._gs.applyAction(mutate); }
-    });
-    document.getElementById('cancel-selection-btn').addEventListener('click', () => this._clearSelection());
+    }, { signal });
+    document.getElementById('cancel-selection-btn').addEventListener('click', () => this._clearSelection(), { signal });
   }
 
   _syncActionBar() {
@@ -432,10 +433,11 @@ export class DOMManager {
   // ── Ranking modal ─────────────────────────────────────────────────
 
   _setupRankingModal() {
+    const { signal } = this._ac;
     const modal = document.getElementById('ranking-modal');
-    document.getElementById('close-ranking-btn').addEventListener('click', () => modal.close());
-    document.getElementById('ranking-btn-game')?.addEventListener('click', () => this.openRankingModal());
-    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    document.getElementById('close-ranking-btn').addEventListener('click', () => modal.close(), { signal });
+    document.getElementById('ranking-btn-game')?.addEventListener('click', () => this.openRankingModal(), { signal });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); }, { signal });
     // Close on Escape (native for <dialog>)
   }
 
@@ -494,19 +496,20 @@ export class DOMManager {
   }
 
   _setupGameButtons() {
+    const { signal } = this._ac;
     document.getElementById('play-again-btn')?.addEventListener('click', () => {
       document.getElementById('gameover-overlay').hidden = true;
       document.dispatchEvent(new CustomEvent('dominio:restart'));
-    });
+    }, { signal });
 
     document.getElementById('gameover-ranking-btn')?.addEventListener('click', () => {
       document.getElementById('gameover-overlay').hidden = true;
       this.openRankingModal();
-    });
+    }, { signal });
 
     document.getElementById('quit-btn')?.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('dominio:quit'));
-    });
+    }, { signal });
   }
 
   // ── Animation queue ───────────────────────────────────────────────
