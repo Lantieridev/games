@@ -39,12 +39,18 @@ public class ConsoleUI {
         printBanner();
 
         System.out.print(WHITE_BOLD + "Ingrese su nombre para comenzar: " + RESET);
+        if (!scanner.hasNextLine()) {
+            return;
+        }
         String playerName = scanner.nextLine();
 
         boolean keepPlaying = true;
         while (keepPlaying) {
             playRound(playerName);
             System.out.print("\n¿Desea jugar otra partida? (S/N): ");
+            if (!scanner.hasNextLine()) {
+                break;
+            }
             String choice = scanner.nextLine().toUpperCase();
             keepPlaying = choice.equals("S");
         }
@@ -61,6 +67,9 @@ public class ConsoleUI {
 
         Difficulty difficulty = Difficulty.EASY;
         try {
+            if (!scanner.hasNextLine()) {
+                return;
+            }
             int opt = Integer.parseInt(scanner.nextLine());
             if (opt == 2) difficulty = Difficulty.HARD;
         } catch (NumberFormatException e) {
@@ -73,6 +82,9 @@ public class ConsoleUI {
             displayBoard(game.getBoard());
             System.out.println("Minas restantes: " + game.getRemainingMines());
             System.out.print("\nIngrese coordenadas (fila columna), 'F fila columna' para bandera, o 'Q' para salir: ");
+            if (!scanner.hasNextLine()) {
+                return;
+            }
             String input = scanner.nextLine().trim();
 
             if (input.equalsIgnoreCase("Q")) {

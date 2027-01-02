@@ -84,8 +84,9 @@ public class HumanRoundPlayer extends RoundPlayer {
             
             try {
                 answer = this.scanner.nextInt();
-                if (answer < 0 || answer > 4) {
+                if (answer < 0 || answer > 3 || (answer == 3 && minToCall != 0)) {
                     LetterByLetterPrinter.println("Invalid option.", LetterByLetterPrinter.RED);
+                    answer = -1;
                 } else {
                     switch (answer) {
                         case 0:
@@ -106,7 +107,7 @@ public class HumanRoundPlayer extends RoundPlayer {
                 LetterByLetterPrinter.println("Please enter a number.", LetterByLetterPrinter.RED);
                 scanner.next();
             }
-        } while (answer < 0 || answer > 4);
+        } while (answer < 0 || answer > 3);
     }
 
     private void doCall(List<RoundPlayer> players) {
@@ -133,23 +134,26 @@ public class HumanRoundPlayer extends RoundPlayer {
     }
 
     private void doBet(Integer minToCall) {
-        LetterByLetterPrinter.print("Amount to bet: ", LetterByLetterPrinter.YELLOW);
-        try {
-            int bet = this.scanner.nextInt();
-            if (bet > this.getPlayer().getChips()) {
-                LetterByLetterPrinter.println("Insufficient chips for this bet.", LetterByLetterPrinter.RED);
-                doBet(minToCall);
-            } else if (bet + this.getBetChips() < minToCall && !isAllInBet(bet)) {
-                LetterByLetterPrinter.println("Bet must at least match the current call amount.", LetterByLetterPrinter.RED);
-                doBet(minToCall);
-            }  else if (bet + this.getBetChips() >= minToCall) {
-                bet(bet, minToCall);
-            } else {
-                LetterByLetterPrinter.println("Invalid amount.", LetterByLetterPrinter.RED);
+        while (true) {
+            LetterByLetterPrinter.print("Amount to bet: ", LetterByLetterPrinter.YELLOW);
+            try {
+                int bet = this.scanner.nextInt();
+                if (bet < 0) {
+                    LetterByLetterPrinter.println("Invalid amount.", LetterByLetterPrinter.RED);
+                } else if (bet > this.getPlayer().getChips()) {
+                    LetterByLetterPrinter.println("Insufficient chips for this bet.", LetterByLetterPrinter.RED);
+                } else if (bet + this.getBetChips() < minToCall && !isAllInBet(bet)) {
+                    LetterByLetterPrinter.println("Bet must at least match the current call amount.", LetterByLetterPrinter.RED);
+                } else if (bet + this.getBetChips() >= minToCall) {
+                    bet(bet, minToCall);
+                    return;
+                } else {
+                    LetterByLetterPrinter.println("Invalid amount.", LetterByLetterPrinter.RED);
+                }
+            } catch (Exception e) {
+                LetterByLetterPrinter.println("Please enter a valid numeric amount.", LetterByLetterPrinter.RED);
+                scanner.next();
             }
-        } catch (Exception e) {
-            LetterByLetterPrinter.println("Please enter a valid numeric amount.", LetterByLetterPrinter.RED);
-            scanner.next();
         }
     }
 

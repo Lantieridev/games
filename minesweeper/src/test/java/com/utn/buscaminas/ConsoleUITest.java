@@ -163,4 +163,39 @@ public class ConsoleUITest {
         assertTrue(output.contains("Minas restantes: 9"));
         assertTrue(output.contains("Coordenada invalida o ya revelada."));
     }
+
+    @Test
+    public void testEof_ExitsCleanlyWithoutException() {
+        provideInput("");
+        seededUi().start();
+        String output = outContent.toString();
+        assertTrue(output.contains("Ingrese su nombre para comenzar:"));
+    }
+
+    @Test
+    public void testEofAtDifficulty_ExitsCleanly() {
+        provideInput("TestPlayer\n");
+        seededUi().start();
+        String output = outContent.toString();
+        assertTrue(output.contains("Seleccione dificultad:"));
+        assertTrue(output.contains("Gracias por jugar"));
+    }
+
+    @Test
+    public void testEofAtCoordinates_ExitsCleanly() {
+        provideInput("TestPlayer\n1\n");
+        seededUi().start();
+        String output = outContent.toString();
+        assertTrue(output.contains("Ingrese coordenadas"));
+        assertTrue(output.contains("Gracias por jugar"));
+    }
+
+    @Test
+    public void testEofAtPlayAgain_ExitsCleanly() {
+        provideInput("TestPlayer\n1\nQ\n");
+        seededUi().start();
+        String output = outContent.toString();
+        assertTrue(output.contains("jugar otra partida"));
+        assertTrue(output.contains("Gracias por jugar"));
+    }
 }

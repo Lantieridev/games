@@ -63,6 +63,10 @@ public class BattleShipMatch {
     public Player createNewPlayer() {
         Player player = new Player();
         System.out.println("Ingrese su nombre para empezar a jugar");
+        if (!scanner.hasNextLine()) {
+            player.setPlayerName("Jugador");
+            return player;
+        }
         player.setPlayerName(scanner.nextLine());
         return player;
     }
@@ -91,6 +95,9 @@ public class BattleShipMatch {
         Boolean answer = null;
         do {
             System.out.println("¿Quieres volver a jugar? (y/n)");
+            if (!scanner.hasNextLine()) {
+                return false;
+            }
             String input = scanner.nextLine();
             answer = getYesNoAnswer(input);
         } while (answer == null);
@@ -109,6 +116,9 @@ public class BattleShipMatch {
         Boolean answer = null;
         do {
             System.out.println("¿Quieres continuar la partida? (y/n)");
+            if (!scanner.hasNextLine()) {
+                return false;
+            }
             String input = scanner.nextLine();
             answer = getYesNoAnswer(input);
         } while (answer == null);

@@ -47,4 +47,22 @@ class BattleShipMatchTest {
     void testGetYesNoAnswer_EmptyInput_ReturnsNull() {
         assertNull(invokeGetYesNoAnswer(""));
     }
+
+    @Test
+    void testWantPlayAgain_Eof_ReturnsFalse() throws Exception {
+        BattleShipMatch match = new BattleShipMatch();
+        var field = BattleShipMatch.class.getDeclaredField("scanner");
+        field.setAccessible(true);
+        field.set(match, new java.util.Scanner(new java.io.ByteArrayInputStream(new byte[0])));
+        assertFalse(match.wantPlayAgain());
+    }
+
+    @Test
+    void testCreateNewPlayer_Eof_DoesNotThrow() throws Exception {
+        BattleShipMatch match = new BattleShipMatch();
+        var field = BattleShipMatch.class.getDeclaredField("scanner");
+        field.setAccessible(true);
+        field.set(match, new java.util.Scanner(new java.io.ByteArrayInputStream(new byte[0])));
+        assertNotNull(match.createNewPlayer());
+    }
 }
