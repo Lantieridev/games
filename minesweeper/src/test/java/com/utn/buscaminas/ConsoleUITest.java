@@ -163,4 +163,12 @@ public class ConsoleUITest {
         assertTrue(output.contains("Minas restantes: 9"));
         assertTrue(output.contains("Coordenada invalida o ya revelada."));
     }
+
+    @Test
+    public void testEof_ExitsCleanlyWithoutException() {
+        provideInput("");
+        seededUi().start();
+        String output = outContent.toString();
+        assertTrue(output.contains("Ingrese su nombre para comenzar:"));
+    }
 }
